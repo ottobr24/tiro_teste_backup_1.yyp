@@ -12,11 +12,11 @@ objs_drps	= [
 
 [[armas.colt,armas.rhino,armas.m1911],1],
 [[armas.colt,armas.rhino,armas.m1911,armas.glock,armas.m9,armas.usp],5],
-[[armas.colt,armas.rhino,armas.m1911,armas.glock,armas.m9,armas.usp,armas.fnx,armas.desert_eagle,armas.mp9],8],
-[[armas.m500,armas.m1911,armas.glock,armas.usp,armas.m9,armas.fnx,armas.desert_eagle,armas.mp9,armas.uzi,armas.pp,armas.a681,armas.kar,armas.lee,armas.win,armas.m1],10],
-[[armas.m500,armas.glock,armas.fnx,armas.desert_eagle,armas.mp9,armas.uzi,armas.mac,armas.vector,armas.pp,armas.m1897,armas.a681,armas.kar,armas.lee,armas.win,armas.m1,armas.bar],12],
-[[armas.m500,armas.mp9,armas.uzi,armas.mac,armas.vector,armas.pp,armas.m1897,armas.m1014,armas.a681,armas.dp,armas.ak_47,armas.fal,armas.aek,armas.lee,armas.win,armas.m1,armas.bar],15],
-[[armas.m500,armas.mac,armas.vector,armas.m1897,armas.m1014,armas.a681,armas.dp,armas.saiga,armas.ak_47,armas.fal,armas.aek,armas.ar,armas.m4a1,armas.ak_12,armas.hk416,armas.acr,armas.scar,armas.xm7,armas.ia,armas.kar,armas.lee,armas.win,armas.m1,armas.bar,armas.m249],18]]
+[[armas.colt,armas.rhino,armas.m1911,armas.glock,armas.m9,armas.usp,armas.fnx,armas.desert_eagle,armas.mp9],7],
+[[armas.m500,armas.m1911,armas.glock,armas.usp,armas.m9,armas.fnx,armas.desert_eagle,armas.mp9,armas.uzi,armas.pp,armas.a681,armas.kar,armas.lee,armas.win,armas.m1],9],
+[[armas.m500,armas.glock,armas.fnx,armas.desert_eagle,armas.mp9,armas.uzi,armas.mac,armas.vector,armas.pp,armas.m1897,armas.a681,armas.kar,armas.lee,armas.win,armas.m1,armas.bar],11],
+[[armas.m500,armas.mp9,armas.uzi,armas.mac,armas.vector,armas.pp,armas.m1897,armas.m1014,armas.a681,armas.dp,armas.ak_47,armas.fal,armas.g3,armas.aek,armas.lee,armas.win,armas.m1,armas.bar],13],
+[[armas.m500,armas.m1014,armas.a681,armas.dp,armas.saiga,armas.ak_47,armas.fal,armas.g3,armas.aek,armas.ar,armas.m4a1,armas.ak_12,armas.hk416,armas.acr,armas.scar,armas.xm7,armas.ia,armas.m1,armas.bar,armas.m249],16]]
 
 objs_atu	= [0]
 

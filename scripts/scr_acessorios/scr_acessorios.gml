@@ -191,7 +191,7 @@ global.acessorios = {
 	
 	colt_cano : function(pos,val2 = []){
 	
-		//				id cliq	,munc	,dano	,prec	,reca	,coix	,coiy,shak	,raja	,raca	,cade	,mira	,peso	,volu	,xestra	,yestra	,idbloq	,xbloq	,baru	,part_reca	,sons[tiro,cock,recc,recf]	,preço	,fogo_pos[x,y]	,tiro_stats[spr,bala,vel]	,shake_gira
+		//				id cliq	,munc	,dano	,prec	,reca	,coix	,coiy,shak	,raja	,raca	,cade	,mira	,peso	,volu	,xestra	,yestra	,idbloq	,xbloq	,baru	,part_reca	,sons[tiro,cock,recc,recf]	,preço	,fogo_pos[x,y,ix]	,tiro_stats[spr,bala,vel]	,shake_gira
 		var variaveis = [2,0	,0		,.75	,0		,0		,0		,-.25,0		,0		,0		,0		,0.01	,.05	,-.1	,5		,0		,-1		,0		,0		,-91*0		,[]							,250	,[]				,[]							,-.05,-.025] 
 		
 		for (var i=0;i<array_length(val2);i++){
@@ -371,7 +371,7 @@ global.acessorios = {
 	m500_cano : function(pos,val2 = []){
 	
 		//id cliq,munc,dano,prec,reca,coix,coiy,shak,raja,raca,cade,mira,peso,volu,xestra,yestra,idbloq,xbloq,baru,part_reca,sons[tiro,cock,recc,recf],preço,fogo_pos[x,y],tiro_stats[spr,bala,vel],shake_gira
-		var variaveis = [2,0,0,-.5,1,0,.75,.75,.75,0,0,0,-0.05,-.05,1,-3,0,-1,0,-35,-91*0,[],350,[],[0,0,-.5],.35,.2]
+		var variaveis = [2,0,0,-.5,1,0,.75,.75,.75,0,0,0,-0.05,-.05,1,-3,0,-1,0,-35,-91*0,[],350,[0,0,.25],[0,0,-.5],.35,.2]
 		
 		for (var i=0;i<array_length(val2);i++){
 			
@@ -390,7 +390,7 @@ global.acessorios = {
 	m500_cano2 : function(pos,val2 = []){
 	
 		//id cliq,munc,dano,prec,reca,coix,coiy,shak,raja,raca,cade,mira,peso,volu,xestra,yestra,idbloq,xbloq,baru,part_reca,sons[tiro,cock,recc,recf],preço,fogo_pos[x,y],tiro_stats[spr,bala,vel],shake_gira
-		var variaveis = [2,0,0,-1	,2.5,0,2.5,2.5,3	,0,0,0,-0.1	,-.1	,3,-6,0,-1,0,400,-91*0,[],450,[],[0,0,-1],1,.4]
+		var variaveis = [2,0,0,-1	,2.5,0,2.5,2.5,3	,0,0,0,-0.1	,-.1	,3,-6,0,-1,0,400,-91*0,[],450,[0,0,.5],[0,0,-1],1,.4]
 		
 		for (var i=0;i<array_length(val2);i++){
 			
@@ -2486,7 +2486,7 @@ global.acessorios = {
 	fal_cano : function(pos,val2 = []){
 	
 		//id cliq,munc,dano,prec,reca,coix,coiy,shak,raja,raca,cade,mira,peso,volu,xestra,yestra,idbloq,xbloq,baru,part_reca,sons[tiro,cock,recc,recf],preço,fogo_pos[x,y],tiro_stats[spr,bala,vel],shake_gira
-		var variaveis = [2,0,0,-.25,.5,0,.5,.5,.75,0,0,0,-0.05,-0.05,0,-4,0,-1,0,-25,-91*0,[],1250,[],[],.035,0.05]
+		var variaveis = [2,0,0,-.25,.5,0,.5,.5,.75,0,0,0,-0.05,-0.05,0,-4,0,-1,0,-25,-91*0,[],1250,[0,0,.25],[],.035,0.05]
 		
 		for (var i=0;i<array_length(val2);i++){
 			
@@ -2585,7 +2585,7 @@ global.acessorios = {
 	g3_cano : function(pos,val2 = []){
 	
 		//id cliq,munc,dano,prec,reca,coix,coiy,shak,raja,raca,cade,mira,peso,volu,xestra,yestra,idbloq,xbloq,baru,part_reca,sons[tiro,cock,recc,recf],preço,fogo_pos[x,y],tiro_stats[spr,bala,vel],shake_gira
-		var variaveis = [2,0,0,-.2,.4,0,.4,.4,.5,0,0,0,-0.065,-0.03,0,-3,0,-1,0,-25,-91*0,[],1250,[],[],.03,0.045]
+		var variaveis = [2,0,0,-.2,.4,0,.4,.4,.5,0,0,0,-0.065,-0.03,0,-3,0,-1,0,-25,-91*0,[],1250,[],[0,0,.25],.03,0.045]
 		
 		for (var i=0;i<array_length(val2);i++){
 			
@@ -2760,7 +2760,26 @@ global.acessorios = {
 	ar_raja : function(pos,val2 = []){
 	
 		//id cliq,munc,dano,prec,reca,coix,coiy,shak,raja,raca,cade,mira,peso,volu,xestra,yestra,idbloq,xbloq,baru,part_reca,sons[tiro,cock,recc,recf],preço,fogo_pos[x,y],tiro_stats[spr,bala,vel],shake_gira
-		var variaveis = [0,0,0,0,0,0,0,0,0,3,4,13,0.0,0.0,0,0,0,-1,0,0,-91*0,[],500,[],[],0,0.0]
+		var variaveis = [0,1,0,0,0,0,0,0,0,3,4,13,0.0,0.0,0,0,0,-1,0,0,-91*0,[],500,[],[],0,0.0]
+		
+		for (var i=0;i<array_length(val2);i++){
+			
+			if (val2[i]!=0) variaveis[i] = val2[i]
+			
+		}
+		
+		if (is_array(pos) and array_length(pos)>1){ array_insert(variaveis,0,pos[0/**/]) }else{ show_message("erro no x") array_insert(variaveis,0,0)}
+		if (is_array(pos) and array_length(pos)>1){ array_insert(variaveis,1,pos[1/**/]) }else{ show_message("erro no y") array_insert(variaveis,1,0)}
+		if (is_array(pos) and array_length(pos)>2){ array_insert(variaveis,2,pos[2/**/]) }else{ array_insert(variaveis,2,0)}
+		
+		return variaveis 
+		
+	},
+	
+	ar_semi : function(pos,val2 = []){
+	
+		//id cliq,munc,dano,prec,reca,coix,coiy,shak,raja,raca,cade,mira,peso,volu,xestra,yestra,idbloq,xbloq,baru,part_reca,sons[tiro,cock,recc,recf],preço,fogo_pos[x,y],tiro_stats[spr,bala,vel],shake_gira
+		var variaveis = [0,1,0,0,0,-1,0,-1	,-1	,-1	,0,0	,0.0,0.0,0,0,0,-1,0,0,-91*0,[],300,[],[],0,0]
 		
 		for (var i=0;i<array_length(val2);i++){
 			
@@ -2798,7 +2817,7 @@ global.acessorios = {
 	ar_cano : function(pos,val2 = []){
 	
 		//id cliq,munc,dano,prec,reca,coix,coiy,shak,raja,raca,cade,mira,peso,volu,xestra,yestra,idbloq,xbloq,baru,part_reca,sons[tiro,cock,recc,recf],preço,fogo_pos[x,y],tiro_stats[spr,bala,vel],shake_gira
-		var variaveis = [2,0,0,-.15,.25,0,.25,.25,.35,0,0,0,-0.05,-0.05,0,-3,0,-1,0,25,-91*0,[],1550,[],[],.015,0.015]
+		var variaveis = [2,0,0,-.15,.25,0,.25,.25,.35,0,0,0,-0.05,-0.05,0,-3,0,-1,0,25,-91*0,[],1550,[],[0,0,.15],.015,0.015]
 		
 		for (var i=0;i<array_length(val2);i++){
 			
@@ -2875,6 +2894,25 @@ global.acessorios = {
 	
 		//id cliq,munc,dano,prec,reca,coix,coiy,shak,raja,raca,cade,mira,peso,volu,xestra,yestra,idbloq,xbloq,baru,part_reca,sons[tiro,cock,recc,recf],preço,fogo_pos[x,y],tiro_stats[spr,bala,vel],shake_gira
 		var variaveis = [13,0,0,0,-.125,0,-.125,-.125,-.25,0,0,0,0.02,-0.025,0,0,0,-1,0,0,-91*0,[],3500,[],[],-.01,-0.01]
+		
+		for (var i=0;i<array_length(val2);i++){
+			
+			if (val2[i]!=0) variaveis[i] = val2[i]
+			
+		}
+		
+		if (is_array(pos) and array_length(pos)>1){ array_insert(variaveis,0,pos[0/**/]) }else{ show_message("erro no x") array_insert(variaveis,0,0)}
+		if (is_array(pos) and array_length(pos)>1){ array_insert(variaveis,1,pos[1/**/]) }else{ show_message("erro no y") array_insert(variaveis,1,0)}
+		if (is_array(pos) and array_length(pos)>2){ array_insert(variaveis,2,pos[2/**/]) }else{ array_insert(variaveis,2,0)}
+		
+		return variaveis 
+		
+	},
+	
+	ar_coronha1 : function(pos,val2 = []){
+	
+		//id cliq,munc,dano,prec,reca,coix,coiy,shak,raja,raca,cade,mira,peso,volu,xestra,yestra,idbloq,xbloq,baru,part_reca,sons[tiro,cock,recc,recf],preço,fogo_pos[x,y],tiro_stats[spr,bala,vel],shake_gira
+		var variaveis = [13,0,0,0,1.25,0,1.75,1.75,2,0,0,0,-0.075,-0.075,0,0,0,-1,0,0,-91*0,[],2000,[],[],.05,0.03]
 		
 		for (var i=0;i<array_length(val2);i++){
 			
@@ -3244,6 +3282,25 @@ global.acessorios = {
 		
 	},
 		
+	hk_coronha : function(pos,val2 = []){
+	
+		//id cliq,munc,dano,prec,reca,coix,coiy,shak,raja,raca,cade,mira,peso,volu,xestra,yestra,idbloq,xbloq,baru,part_reca,sons[tiro,cock,recc,recf],preço,fogo_pos[x,y],tiro_stats[spr,bala,vel],shake_gira
+		var variaveis = [13,0,0,0,0.75,0,1,1,1.25,0,0,0,-0.05,-0.05,0,0,0,-1,0,0,-91*0,[],2500,[],[],.04,0.02]
+		
+		for (var i=0;i<array_length(val2);i++){
+			
+			if (val2[i]!=0) variaveis[i] = val2[i]
+			
+		}
+		
+		if (is_array(pos) and array_length(pos)>1){ array_insert(variaveis,0,pos[0/**/]) }else{ show_message("erro no x") array_insert(variaveis,0,0)}
+		if (is_array(pos) and array_length(pos)>1){ array_insert(variaveis,1,pos[1/**/]) }else{ show_message("erro no y") array_insert(variaveis,1,0)}
+		if (is_array(pos) and array_length(pos)>2){ array_insert(variaveis,2,pos[2/**/]) }else{ array_insert(variaveis,2,0)}
+		
+		return variaveis 
+		
+	},
+	
 	#endregion
 	
 	#region ACR Bushmaster 
@@ -3346,7 +3403,7 @@ global.acessorios = {
 	acr_cano : function(pos,val2 = []){
 	
 		//id cliq,munc,dano,prec,reca,coix,coiy,shak,raja,raca,cade,mira,peso,volu,xestra,yestra,idbloq,xbloq,baru,part_reca,sons[tiro,cock,recc,recf],preço,fogo_pos[x,y],tiro_stats[spr,bala,vel],shake_gira
-		var variaveis = [2,0,0,-.25,.35,0,.35,.35,.35,0,0,0,-0.075,-0.05,0,-2,0,-1,0,40,-91*0,[],1000,[],[],-.015,-0.02]
+		var variaveis = [2,0,0,-.25,.35,0,.35,.35,.35,0,0,0,-0.075,-0.05,0,-2,0,-1,0,40,-91*0,[],1000,[],[0,0,.25],-.015,-0.02]
 		
 		for (var i=0;i<array_length(val2);i++){
 			
@@ -3365,7 +3422,7 @@ global.acessorios = {
 	acr_cano1 : function(pos,val2 = []){
 	
 		//id cliq,munc,dano,prec,reca,coix,coiy,shak,raja,raca,cade,mira,peso,volu,xestra,yestra,idbloq,xbloq,baru,part_reca,sons[tiro,cock,recc,recf],preço,fogo_pos[x,y],tiro_stats[spr,bala,vel],shake_gira
-		var variaveis = [2,0,0,-.15,.25,0,.25,.25,.25,0,0,0,0.05,0.05,0,2,0,-1,0,-20,-91*0,[],2500,[],[],.01,0.01]
+		var variaveis = [2,0,0,-.15,.25,0,.25,.25,.25,0,0,0,0.05,0.05,0,2,0,-1,0,-20,-91*0,[],2500,[],[0,0,.15],.01,0.01]
 		
 		for (var i=0;i<array_length(val2);i++){
 			

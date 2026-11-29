@@ -1,9 +1,9 @@
 {
   "$GMScript":"v1",
-  "%Name":"scr_script",
+  "%Name":"scr_Zscript",
   "isCompatibility":false,
   "isDnD":false,
-  "name":"scr_script",
+  "name":"scr_Zscript",
   "parent":{
     "name":"Scripts",
     "path":"folders/Scripts.yy",

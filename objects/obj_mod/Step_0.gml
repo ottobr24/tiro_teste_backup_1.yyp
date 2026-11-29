@@ -6,14 +6,14 @@ var o = ord
 var key = kcp(vk_anykey)
 var mou = mxp != mouse_x or myp != mouse_y
 var con = gbp(0,gp_face1) or gbp(0,gp_padd) or gbp(0,gp_padu) or gbp(0,gp_padl) or gbp(0,gp_padr)
+var cursor = window_get_cursor()
 
-//if (global.player_ord = 1){
+if (global.controle = 1) window_set_cursor(cr_none)
+if (global.controle != 1 and cursor = cr_none and !instance_exists(obj_mod)) window_set_cursor(cr_arrow)
 
-	if (key) controles_mod = 0
-	if (con) controles_mod = 1
-	if (mou) controles_mod = 2
-
-//}
+if (key) controles_mod = 0
+if (con) controles_mod = 1
+if (mou) controles_mod = 2
 
 mxp = mouse_x
 myp = mouse_y
@@ -337,25 +337,34 @@ if(lista){
 	var arm = pai.arma
 	
 	var bala = is_array(global.armas_mode[i][lista-1][listai]) and global.armas_mode[i][lista-1][listai][3] = 16
-	var stmd2 = is_array(global.armas_mode[i][lista-1][listai]) ? array_length(global.armas_mode[i][lista-1][listai][2]) : 1
+	var stmd2 = is_array(global.armas_mode[i][lista-1][listai]) ? array_length(global.armas_mode[i][lista-1][listai][2]) : 0
+	var stmd3 = is_array(global.armas_mode[i][lista-1][listai])
+	var bala2 = stmd3 > 0 and achando_na_array(global.armas_balas,global.armas_modn[i][lista-1][listai]) = -1
 	
-	var stmd = stmd2//max(array_length(global.armas_mode[i][lista-1][listai][2]),1) 
+	var stmd = stmd2  //sprite_get_number(global.armas_modp[i][lista-1][listai])
+	var bloqs = is_array(global.armas_mode[i][lista-1][listai]) ? achando_na_array([11,12],global.armas_mode[i][lista-1][listai][3]) + 1 : 0
+	
+	var bloq_real = bloqs or (global.armas_modp[i][lista-1][listai] = 0 and !bala) or stmd = 0
 	
 	if (mas_tec and (global.armas_modp[i][lista-1][listai] != 0 or bala)){ 
 	
 		if (listan = 2) listan = 0
 		if (listan = 1) listan = 0
 	
-		listan++
+		if ((listan = 0 and !bloq_real) or listan != 0){ 
+			
+			listan++
+	
+		}
 	
 		listan = clamp(listan,0,2)
 	
 	}
 
 	if (mes_tec){ 
-	
-		if (listan = 1) listan = 3
-		if (listan = 2) listan = 1
+		
+		if (listan = 1 and bala2) listan = 3
+		if (listan = 2			) listan = 1
 	
 		listan--
 	

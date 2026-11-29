@@ -21,7 +21,7 @@ var mas_tec = usa_controle(controles.arma_pt,1,,controle)///!cn ? keyboard_check
 	
 if ((mas_tec or men_tec) and !global.zumbi){
     
-	global.mods_atualiza = 2
+	global.mods_atualiza = 5
 	
     instance_destroy(arma)
     

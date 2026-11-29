@@ -9,6 +9,8 @@ if (!foi2){
 
 #region Variaveis
 
+var col_total = 0
+
 var gw = 1280 //max(1280,room_width) 
 var gh = 720  //max(room_height,1)
 
@@ -146,7 +148,8 @@ if (i<array_length(global.armas_mods[0]) and alp){
 			var mod_x = sprx+mod_x1*sprxs-((sprw*sprxs)/2)
 			var mod_y = spry+mod_y1*sprys-((sprh*sprys)/2)
 			
-			var col_mou = point_in_circle(mouse_x,mouse_y,mod_x,mod_y,abs(mod_esc) * 3)
+			lista_atual = point_in_circle(mouse_x,mouse_y,mod_x,mod_y,abs(mod_esc) * 3) ? p + 1 : 0
+			var col_mou = lista_atual
 			var col = col_mou or index = p
 			
 			var cor = c_white
@@ -285,6 +288,14 @@ if (i<array_length(global.armas_mods[0]) and alp){
 				index = p
 				if (col_mou) colidindo = 1
 				if (controles_mod !=2 or col_mou) cor = c_yellow
+				
+				if (col_mou){ 
+					
+					col_total = 1
+					if (lista != p + 1) clique_ultimo = p + 1
+					
+				}
+					
 				deb2 = 2
 				
 			}
@@ -302,8 +313,8 @@ if (i<array_length(global.armas_mods[0]) and alp){
 				draw_set_colour(-1)
 
 				if (col){
-	
-					if (col_mou) window_set_cursor(cr_drag)
+					
+					if (col_mou and window_get_cursor() != cr_drag) window_set_cursor(cr_drag)
 				
 					if (mod_tec){
 						
@@ -315,12 +326,21 @@ if (i<array_length(global.armas_mods[0]) and alp){
 							listai = mods_atual[lista-1]
 						
 							var mod_i = lista-1
-					
+							
 						}else{
-						
-							//pext = []
-							lista = -1
-				
+							
+							if (!col_mou) lista = -1
+							
+							if (col_mou){
+								
+								if (global.zumbi) toca_som(snd_menu_enter,1,10000,10000,,,.1)
+								
+								lista = p+1
+								listai = mods_atual[lista-1]
+								
+								var mod_i = lista-1
+								
+							}
 						}
 					
 						listan = 0
@@ -463,7 +483,8 @@ if (lista){
 		
 		if (bloqs or (global.armas_modp[i][lista-1][listai] = 0 and !bala)) stmd=0  //se a modificação é um lança granadas, vc trava
 		
-		var tex = array_length(global.armas_mode[i][lista-1][listai])=0 or !is_array(global.armas_mode[i][lista-1][listai][2]) ? ["Padrão"] : global.armas_mode[i][lista-1][listai][2] //verificando se tem mais de uma variação da modificação, se tiver mostra o texto dela, se não so mostra o Padrão
+		var tex_real = ["Padrão","Standard"]
+		var tex = array_length(global.armas_mode[i][lista-1][listai])=0 or !is_array(global.armas_mode[i][lista-1][listai][2]) ? [tex_real[global.configs[2][0]]] : global.armas_mode[i][lista-1][listai][2] //verificando se tem mais de uma variação da modificação, se tiver mostra o texto dela, se não so mostra o Padrão
 		
 		var margx = 0
 		var margy = 15
@@ -471,6 +492,9 @@ if (lista){
 		var tex_w = (string_width (tex)-margx)/2
 		var tex_h = (string_height(tex)-margy)/2
 		
+		var stmd3 = is_array(global.armas_mode[i][lista-1][listai])
+		var bala2 = achando_na_array(global.armas_balas,global.armas_modn[i][lista-1][listai]) = -1
+	
 		if (point_in_rectangle(mouse_x,mouse_y,sprx+300-tex_w,20+(20*c)-tex_h,sprx+300+tex_w,20+(20*c)+tex_h)){
 			
 			arm.modi[lista-1] = c
@@ -495,9 +519,9 @@ if (lista){
 		
 	}
 	
-	if (listan>0){
+	if (listan>0 and bala2){
 	
-		var tex = "Trocar as cores"
+		var tex = global.textos[texto.acesso][acessorios.ace_troca][global.configs[2][0]]
 	
 		var margx = 0
 		var margy = 15
@@ -531,11 +555,11 @@ if (lista){
 	
 }
 
-if ( alp and !colidindo and !enter) window_set_cursor(cr_arrow)
+if (!col_total and global.controle = 0) window_set_cursor(cr_arrow)
 
 draw_set_alpha(1)
 draw_set_font(-1)
 draw_set_halign(-1)
 draw_set_valign(-1)
 
-draw_text(20,20,controles_mod)
+draw_text(20,20,[lista,clique_ultimo])

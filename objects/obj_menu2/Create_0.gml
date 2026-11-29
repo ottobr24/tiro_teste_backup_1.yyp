@@ -48,6 +48,8 @@ if (array_length(global.armas_mods) = 0){
 if (file_exists(global.save_ling				)) carregando_idioma()
 if (file_exists(global.saves[global.savei][0]	)) carregando()
 		
+ace_seta()
+
 if (file_exists(global.save_ling) or file_exists(global.saves[global.savei][0]	)){
 	
 	if (array_length(global.armas_aval) < array_length(global.armas_modn)){
@@ -300,7 +302,7 @@ global.pause = 0
 global.player_ord = 0
 global.zumbi = 0
 global.rodada = 1
-global.mods_atualiza = 3
+global.mods_atualiza = 5
 
 level_sel = -1
 
@@ -1370,7 +1372,7 @@ usando_o_menu = function(){
 	
 }
 
-mexendo_em_coisas = function(vel,i,val,val_max,val_min=0,index_max=100,index_min = -100){
+mexendo_em_coisas = function(vel,i,val,val_max,val_min=0,index_max=100,index_min = -100,idioma = 0){
 	
 	var menu_tmd = array_length(textos_mostrar)-1
 	var menu_index = textos_mostrar[menu_tmd]
@@ -1399,6 +1401,13 @@ mexendo_em_coisas = function(vel,i,val,val_max,val_min=0,index_max=100,index_min
 				val += (direita - esquerda) * vel
 				val  = clamp(val,val_min,val_max)
 			
+			}
+			
+			if (idioma){
+				
+				ace_seta()
+				seta_texto()
+				
 			}
 			
 			resetando_o_texto()

@@ -329,49 +329,50 @@ controla_arma = function(){
 	        var cy2 = 8
         
 			var x1 = x + lengthdir_x(cx2 + 4,direction) 
-	        var y1 = y + lengthdir_y(cy2 + 4,direction)
+	        var y1 = y + lengthdir_y(cx2 + 4,direction)
 	        var dir = direction + coid
 			var canox = 0
 			
 	        with(arma){
-            
+				
+				image_xscale += sign(image_xscale) * .75
+				
 				for (var p=0;p<array_length(pext);p++){
 					
 					if (array_length(pext[p]) > 2){
 						
-						canox += pext[p][0]
+						canox += pext[p][0] * 2
 						
 					}
 				}
 				
-				x1 += lengthdir_x(canox,direction)
-				y1 += lengthdir_y(canox,direction)
+				var tmd_x = sprite_get_width (global.armas_sprt[i]) + canox + fogo_x * 2
+				var tmd_h = sprite_get_height(global.armas_sprt[i]) + canox + fogo_x * 2
+			
+				x1 += lengthdir_x(canox,direction) + lengthdir_x(fogo_x * 2,direction)
+				y1 += lengthdir_y(canox,direction) + lengthdir_y(fogo_x * 2,direction)
+				
+				var marg = lengthdir_x(sprite_get_width (global.armas_sprt[i]) / 4,direction)
 				
 				var col = adiciona_na_array(global.colisao_normal,[obj_pai_level,obj_pai_pessoas,obj_pai_zumbi])
 				
-	            if (place_meeting(x,y1,col)){
-				
-	                while(place_meeting(x,y1,col) and cy2 > -16){
-                    
-	                    y1 = y + lengthdir_y(cy2,dir)
-	                    cy2--
-                    
-	                }
-	            }
-            
-	            if (place_meeting(x1,y,col)){
+	            if (place_meeting(x1 - marg,y1 - marg,col)){
                 
-	                while(place_meeting(x1,y,col) and cx2 > -16){
+	                while(place_meeting(x1 - marg,y1 - marg,col) and cx2 > -tmd_x){
                     
 	                    x1 = x + lengthdir_x(cx2,dir)
 	                    cx2--
                     
+						inclina_arma_cima = 0
+						inclina_arma_baixo = 0
+
 	                }
 	            }
+				image_xscale = sign(image_xscale)
 	        }
         
 			cx = lerp(cx,cx2,0.1)
-			cy = lerp(cy,cy2,0.1)
+			cy = lerp(cy,cx2,0.1)
         
 			cx3 = lerp(cx3,x + lengthdir_x(cx,direction),.25)
 			cy3 = lerp(cy3,y + lengthdir_y(cy,direction),.25)
@@ -451,7 +452,7 @@ abre_modificacao = function(){
 	
 	if (esc_tec and !instance_exists(obj_mod)){
 		
-		global.mods_atualiza = 2
+		global.mods_atualiza = 5
 		
 		var cursores = [cr_none,cr_arrow]
 		

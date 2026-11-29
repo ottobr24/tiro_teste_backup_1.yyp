@@ -1,9 +1,9 @@
 {
   "$GMScript":"v1",
-  "%Name":"scr_zdebug",
+  "%Name":"scr_ZZdebug",
   "isCompatibility":false,
   "isDnD":false,
-  "name":"scr_zdebug",
+  "name":"scr_ZZdebug",
   "parent":{
     "name":"Scripts",
     "path":"folders/Scripts.yy",

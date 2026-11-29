@@ -14,6 +14,8 @@ listan =0
 pext = []
 
 colidindo = -2
+clique_ultimo = -1
+lista_atual = -1
 
 pontos_perto = [0,0]
 pontos = [] 

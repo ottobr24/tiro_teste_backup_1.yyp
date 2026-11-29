@@ -709,7 +709,7 @@ usando_o_menu = function(){
 					case 0:
 						
 						audio_resume_all()
-						global.mods_atualiza = 2
+						global.mods_atualiza = 5
 						global.pause = 0
 						window_set_cursor(cr_none)
 						salvando_idioma()
@@ -718,7 +718,7 @@ usando_o_menu = function(){
 					
 					case 1:
 						
-						global.mods_atualiza = 2
+						global.mods_atualiza = 5
 						obj_camera.roo = 1
 						global.pause = 0
 						global.rodada = 1
@@ -733,7 +733,7 @@ usando_o_menu = function(){
 						
 						if (!global.zumbi){
 						
-							global.mods_atualiza = 2
+							global.mods_atualiza = 5
 							obj_camera.roo = 1
 							textos_mostrar = [10]
 						

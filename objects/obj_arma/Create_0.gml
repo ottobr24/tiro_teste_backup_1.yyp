@@ -40,6 +40,7 @@ fogo_tempo = 0
 fogo_ii = 0
 fogo_dir = 0
 fogo_ix = 0
+fogo_ix_mais = 0
 
 coix = 0
 coiy = 0
@@ -62,7 +63,8 @@ mira_vel = 0
 
 volu = 1
 
-peso = 0
+peso		= 0
+peso_ext	= 0
 
 baru = 0
 
@@ -116,6 +118,9 @@ shak_giro = 0
 
 dropa_arma_timer = 0
 dropa_arma_tempo = 60
+
+inclina_arma_cima = 0
+inclina_arma_baixo = 0
 
 ct = 0
 cn = 0
@@ -652,7 +657,7 @@ atira = function(){
 				
 					fogo_tempo	= random_range(6,15) + fog_qut_tem
 					fogo_ii		= irandom_range(0,sprite_get_number(fogo))
-					fogo_ix		= tiro_vel/10 + fog_qut_ix
+					fogo_ix		= tiro_vel/10 + fog_qut_ix + fogo_ix_mais
 				
 				}
 				
@@ -1244,17 +1249,19 @@ reseta_coisas = function(){
 	
 	}
 	
-	if (!instance_exists(pai) or global.mods_atualiza - 1 > 0){
-	
+	if ((!instance_exists(pai) or global.mods_atualiza - 1 > 0) and !global.pause){
+		
 		var prec_c = pai.correndo ? max(global.armas_precin[i] * 2,5) : global.armas_precin[i]
 		var reca_c = pai.correndo ? global.armas_reca[i] * 1.5 : global.armas_reca[i]
-	
+		var deb = keyboard_check_pressed(vk_f2)
+		
 		canox = 0
-	
+		
 		for (var p=0;p<array_length(pext);p++){
 		
-			if (array_length(pext[p]) > 2){
-			
+			if (array_length(pext[p]) > 2 and pext[p][0] != 0){
+				
+				if (deb) show_message([pext[p][0],pext[p]])
 				canox += pext[p][0]
 			
 			}
@@ -1305,16 +1312,19 @@ reseta_coisas = function(){
 		shak_giro = global.armas_gira[i]
 		trava_qtd = global.armas_trav[i]
 		
-		trava_vida = lerp(trava_vida,0,.065)
+		fogo_x = 0
+		fogo_y = 0
+		fogo_ix_mais = 0
 		
-		if (!global.pause){
-	
-			fogo_x = 0
-			fogo_y = 0
-	
-		}
 	}
+	
+	if (!global.pause){ 
 		
+		trava_vida = lerp(trava_vida,0,.06)
+		
+		if (pai.qtd = 0)	global.mods_atualiza --
+		
+	}
 }
 
 colocando_os_acessorios = function(){
@@ -1331,6 +1341,8 @@ colocando_os_acessorios = function(){
 			var cod1 = mod_i>-1 and array_length(global.armas_mode[i][m])>mod_i
 			var cod2 = cod1 and is_array(global.armas_mode[i][m][mod_i])
 			var cod3 = cod2 and array_length(global.armas_mode[i][m][mod_i])>8
+			
+			pext[m] = 0
 			
 			if (cod1 and cod2 and cod3){
 				
@@ -1389,8 +1401,9 @@ colocando_os_acessorios = function(){
 				
 				if (array_length(fog)>0){ 
 					
-					if (array_length(fog)>0 and fog[0] != 0) fogo_x		=	fog[0]
-					if (array_length(fog)>1 and fog[1] != 0) fogo_y		=	fog[1]
+					if (array_length(fog)>0 and fog[0] != 0) fogo_x			=	fog[0]
+					if (array_length(fog)>1 and fog[1] != 0) fogo_y			=	fog[1]
+					if (array_length(fog)>2 and fog[2] != 0) fogo_ix_mais	=	fog[2]
 					
 				}
 				
@@ -1416,7 +1429,7 @@ colocando_os_acessorios = function(){
 			}	
 		}
 	}
-	pai.vel-=peso
+	pai.vel -= (peso + peso_ext)
 }
 
 inclinando_arma = function(){
@@ -1424,12 +1437,23 @@ inclinando_arma = function(){
 	var ct = instance_exists(pai) ? pai.controle : 0
 	var cn = ct
 	
-	var tec = usa_controle(controles.arma_c,0,,cn) - usa_controle(controles.arma_b,0,,cn)//cn ? gamepad_button_check(0,gp_shoulderr) - gamepad_button_check(0,gp_shoulderl) : keyboard_check(ord("E")) - keyboard_check(ord("Q"))
+	var tec		= inclina_arma_cima - inclina_arma_baixo
+	var tec1p	= usa_controle(controles.arma_c,1,,cn)
+	var tec2p	= usa_controle(controles.arma_b,1,,cn)
+	var tec1s	= usa_controle(controles.arma_c,2,,cn)
+	var tec2s	= usa_controle(controles.arma_b,2,,cn)
 	var val = 16
 	
 	var pes_min = .1 
 	var pes_max = .025 
 	var pes = pes_min - peso / 20
+	
+	if (tec1p) inclina_arma_cima = 1
+	if (tec1s) inclina_arma_cima = 0
+	if (tec2p) inclina_arma_baixo = 1
+	if (tec2s) inclina_arma_baixo = 0
+	
+	peso_ext = 0
 	
 	if (abs(tec)){
 		
@@ -1447,7 +1471,7 @@ inclinando_arma = function(){
 			
 		}
 			
-		peso *= 1.5
+		peso_ext = peso * .5
 			
 	}else{
 			
