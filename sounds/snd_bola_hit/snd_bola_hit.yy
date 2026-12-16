@@ -1,6 +1,6 @@
 {
   "$GMSound":"v2",
-  "%Name":"snd_porta_hit1",
+  "%Name":"snd_bola_hit",
   "audioGroupId":{
     "name":"audiogroup_default",
     "path":"audiogroups/audiogroup_default",
@@ -10,17 +10,17 @@
   "compression":1,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":0.80156463,
+  "duration":1.7927438,
   "exportDir":"",
-  "name":"snd_porta_hit1",
+  "name":"snd_bola_hit",
   "parent":{
-    "name":"Porta",
-    "path":"folders/Sons/Level/Porta.yy",
+    "name":"Bola",
+    "path":"folders/Sons/Level/Bola.yy",
   },
   "preload":false,
   "resourceType":"GMSound",
   "resourceVersion":"2.0",
   "sampleRate":44100,
-  "soundFile":"snd_porta_hit1.wav",
+  "soundFile":"snd_bola_hit.wav",
   "volume":1.0,
 }

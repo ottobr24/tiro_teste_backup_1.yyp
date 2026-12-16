@@ -206,33 +206,6 @@ puxa_arma = function(){
 	}
 }
 
-#region Vida
-
-sofrendo_dano = function(){
-	
-	vermelho--
-	vermelho = clamp(vermelho,0,1000)
-	
-	if (dano){
-		
-		var x1 = dano_pos[0]
-		var y1 = dano_pos[1]
-		var x2 = x1 + lengthdir_x(sprite_width ,dano_ang)
-		var y2 = y1 + lengthdir_y(sprite_height,dano_ang)
-		
-		var col = collision_line(x1,y1,x2,y2,hitbox,0,0)
-	
-		if (col) vida = -10
-	
-		vermelho += 3
-		vida-=dano
-		dano = 0
-		
-	}
-}
-
-#endregion
-
 #region Movimentação
 
 colidindo = function(){

@@ -156,6 +156,11 @@ sofrendo_dano = function(){
 		
 		dano = 0
 		
+		//if (instance_exists(dano_pai) and dano_pai.object_index = obj_pai_zumbi){
+			
+			toca_som(snd_player_hit,1,100,250,,,.15,,,65)
+			
+		//}
 	}
 }
 

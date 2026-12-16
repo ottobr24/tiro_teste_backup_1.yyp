@@ -1,4 +1,5 @@
 if (!global.pause or global.pause>1) exit;
+if (!global.pause or global.pause>1) exit;
 
 var cursor = window_get_cursor()
 

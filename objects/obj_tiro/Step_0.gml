@@ -102,9 +102,14 @@ if (col){
 		if (object_get_parent(obj.object_index) = obj_pai_level){
 	
 			with(obj){
-			
+				
+				var som_minx = variable_instance_exists(id,"som_minx") ? variable_instance_get(id,"som_minx") : 75 
+				var som_maxx = variable_instance_exists(id,"som_maxx") ? variable_instance_get(id,"som_maxx") : 250
+				var som_vol = variable_instance_exists(id,"som_vol") ? variable_instance_get(id,"som_vol") : 1
+				
 				if (!variable_instance_exists(id,"vida")) exit;
-			
+				if ( variable_instance_exists(id,"dano_som")) toca_som(dano_som,som_vol,som_minx,som_maxx,audio_falloff_exponent_distance_scaled,,.2,,1,35)
+				 
 				if (vida<=0){ 
 				
 					obj_controlador.att = 1 

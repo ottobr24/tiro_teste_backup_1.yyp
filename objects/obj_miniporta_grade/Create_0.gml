@@ -1,1 +1,2 @@
 vida = 10
+dano_som = snd_grade_hit

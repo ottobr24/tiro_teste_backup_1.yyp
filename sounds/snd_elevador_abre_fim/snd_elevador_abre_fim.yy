@@ -10,7 +10,7 @@
   "compression":1,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":1.2561678,
+  "duration":0.977483,
   "exportDir":"",
   "name":"snd_elevador_abre_fim",
   "parent":{

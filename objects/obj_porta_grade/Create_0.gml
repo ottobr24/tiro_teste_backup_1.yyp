@@ -197,14 +197,14 @@ abrindo_e_sendo_empurrada = function(){
 	
 				if (image_angle = clamp(image_angle,ima_org-20,ima_org+20)){
 			
-					som[0] = toca_som(snd_porta_abre,1,15,50,,,.05)
+					som[0] = toca_som(snd_porta_abre,1,45,125,,,.05)
 					mudando = 1
 					if (ima_org = 90) abre_dir = x>prx.x ? -1 : 1
 					if (ima_org =  0) abre_dir = y>prx.y ? -1 : 1
 			
 				}else{
 		
-					som[3] = toca_som(snd_porta_trancado,1,15,50,,,.05)
+					som[3] = toca_som(snd_porta_trancado,1,45,125,,,.05)
 					mudando = 2
 					//show_message("2")
 		
@@ -218,7 +218,7 @@ abrindo_e_sendo_empurrada = function(){
 		
 			if (image_angle = clamp(image_angle,ima_org-1.5,ima_org+1.5) and !audio_is_playing(som[1])){
 			
-				som[1] = toca_som(snd_porta_fecha,1,15,50,,,.05)
+				som[1] = toca_som(snd_porta_fecha,1,45,125,,,.05)
 			
 			}
 		

@@ -689,7 +689,7 @@ atira = function(){
 					
 					repeat(part_tiro){
 						
-						toca_som(balas[ind],1,16,200,,0,.1,0,,10)
+						toca_som(balas[ind],3.0,60,200,,0,.1,0,,10)
 						
 					}
 				}
@@ -886,7 +886,7 @@ preparando = function(){
 			
 			repeat(part_cock){
 				
-				toca_som(balas[ind],1,10,200,,0,.1,1,,30)
+				toca_som(balas[ind],3.0,60,200,,0,.1,1,,30)
 				
 			}
 					
@@ -940,7 +940,7 @@ preparando = function(){
 					
 						repeat(qtd){
 						
-							toca_som(balas[ind],1,10,200,,0,.1,1,,15)
+							toca_som(balas[ind],3.0,60,200,,0,.1,1,,15)
 						
 						}
 					}
@@ -1111,7 +1111,7 @@ recarrega = function(){
 				
 				repeat(1){
 					
-					toca_som(balas[ind],1,10,200,,0,.1,1,,15)
+					toca_som(balas[ind],3.0,60,200,,0,.1,1,,15)
 					
 				}
 			}
@@ -1200,7 +1200,7 @@ recarrega = function(){
 			
 				repeat(munp){
 				
-					toca_som(balas[ind],1,10,200,,0,.1,1,,15)
+					toca_som(balas[ind],3.0,60,200,,0,.1,1,,15)
 				
 				}
 			}

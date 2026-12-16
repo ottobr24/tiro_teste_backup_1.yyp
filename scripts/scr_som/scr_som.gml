@@ -18,9 +18,15 @@ function toca_som(_som,_volume,dismn,dismx,fall = audio_falloff_none,_loop=0,pt 
 		
 		pit = random_range(1-pt,1+pt)
 		
-		var vol = musica = 0 ? _volume/1.75 * (global.configs[0][0] / 50) : _volume/1.75 * (global.configs[0][1] / 50)
+		var vol1 = musica = 0 ? _volume/1.75 * (global.configs[0][0] / 50) : _volume/1.75 * (global.configs[0][1] / 50)
 		
-		if ( d3) return audio_play_sound_at	(som[ind],x,y,0,dismn,dismx,fall,_loop,prioridade,vol,,pit	)
+		var exs = instance_exists(obj_player)
+		var ply = exs ? instance_nearest(x,y,obj_player) : -4
+		var dis = exs ? distance_to_object(ply) : 0
+		var vol2 = dis < dismn ? vol1 : dismx / 100 - dis / 100
+		var vol_r = clamp(vol2,0,vol1)
+				
+		if ( d3) return audio_play_sound_at	(som[ind],x,y,0,dismn,dismx,fall,_loop,prioridade,vol_r,,pit	)
 		if (!d3) return audio_play_sound	(som[ind],prioridade,_loop,vol,,pit							)
 		
 	}

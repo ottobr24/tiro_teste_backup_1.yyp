@@ -14,6 +14,7 @@ tecla_chuta = [vk_space	,gp_face2	]
 pai = -4
 
 vai = 0
+dano_som = snd_madeira_hit
 			
 visao_inicio()
 

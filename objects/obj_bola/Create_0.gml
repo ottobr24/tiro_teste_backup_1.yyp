@@ -10,6 +10,11 @@ velp	= global.parts_vel	[objetos.bola]
 distc	= global.parts_distc[objetos.bola]
 danos	= global.parts_danos[objetos.bola]
 
+dano_som = snd_bola_hit
+som_minx = 350
+som_maxx = 800
+som_vol  = 1.5
+
 sendo_empurrado = function(){
 	
 	var objs = [obj_player,obj_pai_pessoas,obj_pai_zumbi]

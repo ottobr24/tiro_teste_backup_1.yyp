@@ -26,11 +26,11 @@ global.shakes = [1,.5,0]
 
 #endregion
 
-#region Debugs
+#region Debugstoc
 
 global.debug = 0
 
-global.cria_inimigos = 1
+global.cria_inimigos = 0
 global.cria_npcs = 1
 global.mostra_visao = 1
 

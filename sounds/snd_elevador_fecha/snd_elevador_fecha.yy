@@ -1,0 +1,26 @@
+{
+  "$GMSound":"v2",
+  "%Name":"snd_elevador_fecha",
+  "audioGroupId":{
+    "name":"audiogroup_default",
+    "path":"audiogroups/audiogroup_default",
+  },
+  "bitDepth":1,
+  "channelFormat":0,
+  "compression":1,
+  "compressionQuality":4,
+  "conversionMode":0,
+  "duration":3.2175057,
+  "exportDir":"",
+  "name":"snd_elevador_fecha",
+  "parent":{
+    "name":"Elevador",
+    "path":"folders/Sons/Level/Elevador.yy",
+  },
+  "preload":false,
+  "resourceType":"GMSound",
+  "resourceVersion":"2.0",
+  "sampleRate":44100,
+  "soundFile":"snd_elevador_fecha.wav",
+  "volume":1.0,
+}

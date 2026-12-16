@@ -15,6 +15,11 @@ checa_timer = checa_tempo / 2
 var qtd = 2
 var i = 0
 
+reseta = 1
+mexe_som = -4
+fim_som = -4
+ding_som = -4
+
 repeat(qtd){
     
     var tmdx = sprite_width
@@ -65,6 +70,7 @@ abrindo_e_fechando = function(){
 			if (o+1 = array_length(objs)){
 				
 				abrindo = 0
+				reseta = 1
 				
 			}
 		}
@@ -77,6 +83,14 @@ abrindo_e_fechando = function(){
 		
 		abrindo_timer--
 		
+		if (abrindo_timer - 25 < 0 and reseta and fim_som = -4 and ding_som = -4){
+			
+			fim_som = toca_som(snd_elevador_abre_fim,1.1,150,550,,,.025,,,80)
+			audio_stop_sound(mexe_som)
+			mexe_som = -4
+			
+		}
+		
 		if (!abrindo_timer){
 			
 			aberto = 1
@@ -88,31 +102,55 @@ abrindo_e_fechando = function(){
 	if (aberto){
 		
 		aberto_timer--
-	
-		if (!aberto_timer){
 		
+		if (!audio_is_playing(fim_som) and reseta and fim_som>-1 and ding_som = -4){ 
+			
+			ding_som = toca_som(snd_elevador_ding,1.4,175,600,,,.025,,,80)
+			fim_som = -4
+			reseta = 0
+			
+		}
+		
+		if (!aberto_timer){
+			
+			ding_som = -4
 			aberto = 0
 			abrindo = 0
 			aberto_timer = aberto_tempo
-		
+			
 		}
 	}
 	
+	var imx = filhos[0].imx_org
+	var qtd = imx / abrindo_tempo
+	var fim = .7
+	
 	for (var f=0;f<array_length(filhos);f++){
 		
-		var imx = filhos[f].imx_org
-		
+		imx = filhos[f].imx_org
+		qtd = imx / abrindo_tempo
+	
 		if (abrindo){
 			
-			filhos[f].image_xscale -= imx / abrindo_tempo
+			if (audio_get_name(mexe_som) != "snd_elevador_abre" and reseta and filhos[0].image_xscale > .2) mexe_som = toca_som(snd_elevador_abre,1.1,150,550,,,.025,,,80)
+			filhos[f].image_xscale -= qtd
 			
 		}else{
 			
-			filhos[f].image_xscale += imx / abrindo_tempo
+			if (audio_get_name(mexe_som) != "snd_elevador_fecha" and reseta and fim_som = -4 and filhos[0].image_xscale < imx * fim) mexe_som = toca_som(snd_elevador_fecha,1.1,150,550,,,.025,,,80)
+			filhos[f].image_xscale += qtd
 			
 		}
 		
 		filhos[f].image_xscale = clamp(filhos[f].image_xscale,min(0,imx),max(imx,0))
+		
+	}
+	
+	if (filhos[0].image_xscale > imx * fim and !abrindo and mexe_som != -4 and fim_som = -4){
+		
+		fim_som = toca_som(snd_elevador_fecha_fim,1.1,150,550,,,.025,,,80)
+		audio_stop_sound(mexe_som)
+		mexe_som = -4
 		
 	}
 }

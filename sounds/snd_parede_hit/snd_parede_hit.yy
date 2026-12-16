@@ -10,7 +10,7 @@
   "compression":1,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":1.2561678,
+  "duration":1.1803174,
   "exportDir":"",
   "name":"snd_parede_hit",
   "parent":{

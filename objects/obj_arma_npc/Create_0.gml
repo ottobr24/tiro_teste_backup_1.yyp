@@ -416,13 +416,13 @@ atira = function(){
 			
 					if (i<array_length(global.armas_sons) and array_length(global.armas_sons[i])>6 and asset_get_type(global.armas_sons[i][6]) == asset_sound){ 
 	
-						sons[6] = toca_som(global.armas_sons[i][6],1,30,200,,0,.1,0,,10)
+						sons[6] = toca_som(global.armas_sons[i][6],1,75,350,,0,.1,0,,10)
 						refff = 0
 					
 					}
 				}
 				
-				if (i<array_length(global.armas_sons) and array_length(global.armas_sons[i])>0 and (asset_get_type(global.armas_sons[i][0]) == asset_sound or is_array(global.armas_sons[i][0]))) sons[0] = toca_som(som_tiro,volu*vol,300,600,,0,.20,1,,25)
+				if (i<array_length(global.armas_sons) and array_length(global.armas_sons[i])>0 and (asset_get_type(global.armas_sons[i][0]) == asset_sound or is_array(global.armas_sons[i][0]))) sons[0] = toca_som(som_tiro,volu*vol,500,1200,,0,.20,1,,25)
 				
 				fazendo_barulho(x,y,global.armas_baru[i],pai)
 				
@@ -430,7 +430,7 @@ atira = function(){
 			
 				if (prs_tec){
 				
-					toca_som(snd_falha,1,50,200,,0,.1,0,,25)
+					toca_som(snd_falha,1,75,350,,0,.1,0,,25)
 				
 				}
 			
@@ -450,7 +450,7 @@ preparando = function(){
 	
 	if (cock and reff and (array_length(sons)<=3 or !audio_is_playing(sons[3])) and i<array_length(global.armas_sons) and array_length(global.armas_sons[i])>4 and asset_get_type(global.armas_sons[i][4]) == asset_sound){ 
 		
-		sons[4] = toca_som(global.armas_sons[i][4],1,30,200,,0,.1,0,,10)
+		sons[4] = toca_som(global.armas_sons[i][4],1,75,350,,0,.1,0,,10)
 		reff = 0
 		
 	}
@@ -479,14 +479,14 @@ preparando = function(){
 		
 			repeat(part_cock){
 			
-				toca_som(balas[ind],1,10,50,,0,.1,1,,5)
+				toca_som(balas[ind],3.0,60,200,,0,.1,1,,5)
 			
 			}
 		}
 		
 		if (i<array_length(global.armas_sons) and array_length(global.armas_sons[i])>1 and asset_get_type(global.armas_sons[i][1]) == asset_sound){
 			
-			sons[1] = toca_som(global.armas_sons[i][1],.25,30,200,,0,.05,0,,10)
+			sons[1] = toca_som(global.armas_sons[i][1],.25,75,350,,0,.05,0,,10)
 			if (sem) refff = 1
 			
 		}
@@ -497,7 +497,7 @@ preparando = function(){
 	
 	if (refff == 1 and (array_length(sons)<=1 or !audio_is_playing(sons[1])) and i<array_length(global.armas_sons) and array_length(global.armas_sons[i])>5 and asset_get_type(global.armas_sons[i][5]) == asset_sound){ 
 	
-		sons[5] = toca_som(global.armas_sons[i][5],.2,30,200,,0,.1,0,,10)
+		sons[5] = toca_som(global.armas_sons[i][5],.2,75,350,,0,.1,0,,10)
 		refff = 0
 	
 	}
@@ -525,8 +525,8 @@ recarrega = function(){
 			
 			if (dis<200 and i<array_length(global.armas_sons) and array_length(global.armas_sons[i])>2 and asset_get_type(global.armas_sons[i][2]) == asset_sound){
 			
-				if (!modo)sons[2] = toca_som(global.armas_sons[i][2],1,30,200,,0,.1,0,,10)
-				if ( modo)sons[2] = toca_som(snd_lanca_recc			,1,30,200,,0,.1,0,,10)
+				if (!modo)sons[2] = toca_som(global.armas_sons[i][2],1,75,350,,0,.1,0,,10)
+				if ( modo)sons[2] = toca_som(snd_lanca_recc			,1,75,350,,0,.1,0,,10)
 			
 			}
 			
@@ -564,7 +564,7 @@ recarrega = function(){
 				
 				if (espr and i<array_length(global.armas_sons) and array_length(global.armas_sons[i])>6 and asset_get_type(global.armas_sons[i][6]) == asset_sound){ 
 	
-					sons[6] = toca_som(global.armas_sons[i][6],1,30,200,,0,.1,0,,10)
+					sons[6] = toca_som(global.armas_sons[i][6],1,75,350,,0,.1,0,,10)
 					refff = 0
 				
 				}
@@ -590,7 +590,7 @@ recarrega = function(){
 				
 				repeat(1){
 					
-					toca_som(balas[ind],1,10,50,,0,.1,1,,5)
+					toca_som(balas[ind],3.0,60,200,,0,.1,1,,5)
 					
 				}
 			}
@@ -648,15 +648,15 @@ recarrega = function(){
 			
 				repeat(munp){
 				
-					toca_som(balas[ind],1,10,50,,0,.1,1,,5)
+					toca_som(balas[ind],3.0,60,200,,0,.1,1,,5)
 				
 				}
 			}
 			
 			if (dis<200 and i<array_length(global.armas_sons) and array_length(global.armas_sons[i])>3 and asset_get_type(global.armas_sons[i][3]) == asset_sound){ 
 				
-				if (!modo) sons[3] = toca_som(global.armas_sons[i][3]	,.5,30,200,,0,.1,0,,10)
-				if ( modo){sons[3] = toca_som(snd_lanca_recf			,.5,30,200,,0,.1,0,,10) cock = 0}
+				if (!modo) sons[3] = toca_som(global.armas_sons[i][3]	,.5,75,350,,0,.1,0,,10)
+				if ( modo){sons[3] = toca_som(snd_lanca_recf			,.5,75,350,,0,.1,0,,10) cock = 0}
 			
 			}
 		}
