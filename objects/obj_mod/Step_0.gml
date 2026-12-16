@@ -4,7 +4,7 @@ var mcp = mouse_check_button_pressed
 var o = ord
 
 var key = kcp(vk_anykey)
-var mou = mxp != mouse_x or myp != mouse_y
+var mou = mxp != device_mouse_x_to_gui(0) or myp != device_mouse_y_to_gui(0)
 var con = gbp(0,gp_face1) or gbp(0,gp_padd) or gbp(0,gp_padu) or gbp(0,gp_padl) or gbp(0,gp_padr)
 var cursor = window_get_cursor()
 
@@ -15,8 +15,8 @@ if (key) controles_mod = 0
 if (con) controles_mod = 1
 if (mou) controles_mod = 2
 
-mxp = mouse_x
-myp = mouse_y
+mxp = device_mouse_x_to_gui(0)
+myp = device_mouse_y_to_gui(0)
 
 if (!alp) exit;
 

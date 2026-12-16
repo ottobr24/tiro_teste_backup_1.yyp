@@ -109,6 +109,12 @@ barra_y = -880
 
 #endregion
 
+#region Extras
+
+contr = 0
+
+#endregion
+
 #endregion
 
 #region Setando umas coisas
@@ -371,14 +377,17 @@ colocando_o_controle = function(imputs=[gp_axislv,gp_axislh]){
 
 mudando_controle = function(){
 	
-	if (checa_controle(mxp,myp)){
+	checa_controle(mxp,myp)
+	
+	if (contr != global.controle){
 		
 		resetando_o_texto()
 		
 	}
 	
-	mxp = mouse_x
-	myp = mouse_y
+	contr = global.controle
+	mxp = device_mouse_x_to_gui(0)
+	myp = device_mouse_y_to_gui(0)
 	
 	var c = global.controles
 
@@ -447,50 +456,52 @@ resetando_o_texto = function(){
 	
 	0,
 	0,
-	c[controles.anda_d	][global.controle][0][0],		//anda_d	,
-	c[controles.anda_e	][global.controle][0][0],		//anda_e	,
-	c[controles.anda_c	][global.controle][0][0],		//anda_c	,
-	c[controles.anda_b	][global.controle][0][0],		//anda_b	,
-	c[controles.anda_f	][global.controle][0][0],		//anda_f	,	
-	c[controles.anda_ch	][global.controle][0][0],		//anda_ch	,
-	c[controles.anda_s	][global.controle][0][0],		//anda_s																		//anda_m	,
-	0,												
-	0,												
-	0,													  
-	c[controles.arma_a	][global.controle][0][0],		//arma_a	,	  
-	c[controles.arma_m	][global.controle][0][0],		//arma_m	,		  
-	c[controles.arma_g	][global.controle][0][0],		//arma_g	,		  
-	c[controles.arma_l	][global.controle][0][0],		//arma_l	,
-	c[controles.arma_c	][global.controle][0][0],		//arma_c	,
-	c[controles.arma_b	][global.controle][0][0],		//arma_b	,
-	c[controles.arma_e	][global.controle][0][0],		//arma_e	,
-	c[controles.arma_r	][global.controle][0][0],		//arma_r	,
-	c[controles.arma_t	][global.controle][0][0],		//arma_t	,
-	c[controles.arma_at	][global.controle][0][0],		//arma_at	,
-	c[controles.arma_pt	][global.controle][0][0],		//arma_pt	,
-	0,													
-	0,													
-	0,													
-	c[controles.menu_c	][global.controle][0][0],		//menu_c	,
-	c[controles.menu_b	][global.controle][0][0],		//menu_b	,
-	c[controles.menu_e	][global.controle][0][0],		//menu_e	,
-	c[controles.menu_d	][global.controle][0][0],		//menu_d	,
-	c[controles.menu_a	][global.controle][0][0],		//menu_a	,
-	c[controles.menu_m	][global.controle][0][0],		//menu_m	,
-	0,														//		
-	0,														//		
-	0,														//		
-	c[controles.mod_a	][global.controle][0][0],		//mod_a	,
-	c[controles.mod_m	][global.controle][0][0],		//mod_m	,
-	c[controles.mod_d	][global.controle][0][0],		//mod_d	,
-	c[controles.mod_e	][global.controle][0][0],		//mod_e	,
-	c[controles.mod_at	][global.controle][0][0],		//mod_at	,
-	c[controles.mod_pt	][global.controle][0][0],		//mod_pt	,
-	c[controles.mod_c	][global.controle][0][0],		//mod_c	,
-	c[controles.mod_b	][global.controle][0][0],		//mod_b	,
-	c[controles.mod_s	][global.controle][0][0],		//mod_s	,
-	c[controles.mod_cm	][global.controle][0][0],		//mod_cm	,
-					
+	c[controles.anda_d	][global.controle][0][0][global.configs[2][0]],		//anda_d
+	c[controles.anda_e	][global.controle][0][0][global.configs[2][0]],		//anda_e
+	c[controles.anda_c	][global.controle][0][0][global.configs[2][0]],		//anda_c
+	c[controles.anda_b	][global.controle][0][0][global.configs[2][0]],		//anda_b
+	c[controles.anda_co	][global.controle][0][0][global.configs[2][0]],		//anda_co	
+	c[controles.anda_f	][global.controle][0][0][global.configs[2][0]],		//anda_f
+	c[controles.anda_ch	][global.controle][0][0][global.configs[2][0]],		//anda_ch
+	c[controles.anda_s	][global.controle][0][0][global.configs[2][0]],		//anda_s														//anda_m	,
+	0,																		
+	0,																		
+	0,													  					
+	c[controles.arma_a		][global.controle][0][0][global.configs[2][0]],		//arma_a 
+	c[controles.arma_m		][global.controle][0][0][global.configs[2][0]],		//arma_m	 	  
+	c[controles.arma_g		][global.controle][0][0][global.configs[2][0]],		//arma_g		  
+	c[controles.arma_l		][global.controle][0][0][global.configs[2][0]],		//arma_l	
+	c[controles.arma_c		][global.controle][0][0][global.configs[2][0]],		//arma_c
+	c[controles.arma_b		][global.controle][0][0][global.configs[2][0]],		//arma_b
+	c[controles.arma_e		][global.controle][0][0][global.configs[2][0]],		//arma_e
+	c[controles.arma_r		][global.controle][0][0][global.configs[2][0]],		//arma_r
+	c[controles.arma_t		][global.controle][0][0][global.configs[2][0]],		//arma_t
+	c[controles.arma_at		][global.controle][0][0][global.configs[2][0]],		//arma_at
+	c[controles.arma_pt		][global.controle][0][0][global.configs[2][0]],		//arma_pt
+	c[controles.arma_drop	][global.controle][0][0][global.configs[2][0]],
+	0,																			//arma_drop
+	0,																			
+	0,																			//menu_c
+	c[controles.menu_c		][global.controle][0][0][global.configs[2][0]],		//menu_b
+	c[controles.menu_b		][global.controle][0][0][global.configs[2][0]],		//menu_e
+	c[controles.menu_e		][global.controle][0][0][global.configs[2][0]],		//menu_d
+	c[controles.menu_d		][global.controle][0][0][global.configs[2][0]],		//menu_a
+	c[controles.menu_a		][global.controle][0][0][global.configs[2][0]],		//menu_m
+	c[controles.menu_m		][global.controle][0][0][global.configs[2][0]],		
+	0,														//					//mod_a 
+	0,														//					//mod_m 
+	0,														//					//mod_d 
+	c[controles.mod_a		][global.controle][0][0][global.configs[2][0]],		//mod_e 
+	c[controles.mod_m		][global.controle][0][0][global.configs[2][0]],		//mod_at 
+	c[controles.mod_d		][global.controle][0][0][global.configs[2][0]],		//mod_pt 
+	c[controles.mod_e		][global.controle][0][0][global.configs[2][0]],		//mod_c 
+	c[controles.mod_at		][global.controle][0][0][global.configs[2][0]],		//mod_b 
+	c[controles.mod_pt		][global.controle][0][0][global.configs[2][0]],		
+	c[controles.mod_c		][global.controle][0][0][global.configs[2][0]],		
+	c[controles.mod_b		][global.controle][0][0][global.configs[2][0]],		
+	c[controles.mod_s		][global.controle][0][0][global.configs[2][0]],		
+	c[controles.mod_cm		][global.controle][0][0][global.configs[2][0]],		//mod_s	,
+																				//mod_cm	,
 ]
 	
 	static saves = ["","","",""]
@@ -628,6 +639,8 @@ usando_o_menu = function(){
 	var enter		= usa_controle(controles.menu_a,1) * sign(!muda_controle)
 	var esquerda	= usa_controle(controles.menu_e,1) * sign(!muda_controle) 
 	var direita		= usa_controle(controles.menu_d,1) * sign(!muda_controle) 
+	var rod_cima	= mouse_wheel_up				() * sign(!muda_controle)
+	var rod_baixo	= mouse_wheel_down				() * sign(!muda_controle)
 	
 	var menu_tmd	= array_length(textos_mostrar)-1
 	var menu_index	= textos_mostrar[menu_tmd]
@@ -638,6 +651,9 @@ usando_o_menu = function(){
 	#region Controlando
 	
 	#region Mudando de pos
+	
+	if (rod_cima  and tex_y > 0) tex_y --
+	if (rod_baixo and opc_tmd >= texto_max - 1 and (tex_y + texto_max) <= opc_tmd) tex_y ++
 	
 	if (baixo){ 
 		

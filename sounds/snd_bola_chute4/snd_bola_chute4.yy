@@ -15,7 +15,7 @@
   "name":"snd_bola_chute4",
   "parent":{
     "name":"Bola",
-    "path":"folders/Sons/Bola.yy",
+    "path":"folders/Sons/Level/Bola.yy",
   },
   "preload":false,
   "resourceType":"GMSound",

@@ -48,6 +48,7 @@ adi				=	0
 coid			=	0
 					
 dano			=	0
+dano_pai		=	-4
 				
 colisao			= [] array_copy(colisao,0,adiciona_na_array(global.colisao_normal,obj_colisao),0,array_length(global.colisao_normal))
 				
@@ -142,15 +143,18 @@ sofrendo_dano = function(){
 	
 	if (dano){
 		
+		var dir = instance_exists(dano_pai) ? point_distance(x,y,dano_pai.x,dano_pai.y) : -5
+		
 		vida-=dano
 		vermelho += 3
 		
 		obj_controlador.vib_e += dano
 		obj_controlador.vib_d += dano
 		
-		dano = 0
+		global.shakex = dir >-1 ? global.shakex - lengthdir_x(dano * 3,dir) : 0
+		global.shakey = dir >-1 ? global.shakey - lengthdir_y(dano * 3,dir) : 0
 		
-		global.shake += 10
+		dano = 0
 		
 	}
 }
@@ -170,7 +174,7 @@ movendo = function(andar=1,equip=1){
 	
 	var co	=  usa_controle(controles.anda_co,1			,,cn)					//keyboard_check(ord("S"))
 	var co2	= !usa_controle(controles.anda_co,0			,,cn) and global.corrida//keyboard_check(ord("S"))
-	
+
 	var e	= usa_controle(controles.arma_t,1,,cn) //cn ? gamepad_button_check_pressed(0,gp_face4) : keyboard_check_pressed(ord("T"))
 	
 	var rh	= cn ? gamepad_axis_value(0,gp_axisrh)  : 0
@@ -352,20 +356,19 @@ controla_arma = function(){
 				x1 += lengthdir_x(canox,direction) + lengthdir_x(fogo_x * 2,direction)
 				y1 += lengthdir_y(canox,direction) + lengthdir_y(fogo_x * 2,direction)
 				
-				var marg = lengthdir_x(sprite_get_width (global.armas_sprt[i]) / 4,direction)
+				var margx = lengthdir_x(sprite_get_width (global.armas_sprt[i]) / 4,direction)
+				var margy = lengthdir_y(sprite_get_width (global.armas_sprt[i]) / 4,direction)
 				
 				var col = adiciona_na_array(global.colisao_normal,[obj_pai_level,obj_pai_pessoas,obj_pai_zumbi])
 				
-	            if (place_meeting(x1 - marg,y1 - marg,col)){
+	            if (place_meeting(x1 - margx,y1 - margy,col)){
                 
-	                while(place_meeting(x1 - marg,y1 - marg,col) and cx2 > -tmd_x){
+	                while(place_meeting(x1 - margx,y1 - margy,col) and cx2 > -tmd_x){
                     
 	                    x1 = x + lengthdir_x(cx2,dir)
+	                    y1 = y + lengthdir_y(cx2,dir)
 	                    cx2--
                     
-						inclina_arma_cima = 0
-						inclina_arma_baixo = 0
-
 	                }
 	            }
 				image_xscale = sign(image_xscale)
@@ -662,6 +665,7 @@ estado_morrendo = function(){
 		randomise()
 		room_restart()
 		global.player_ord = 0
+		global.mods_atualiza = 2
 		armai = irandom_range(0,array_length(global.armas_nome)-1)
 		arma = -4
 		

@@ -1,5 +1,10 @@
 if (!global.pause or global.pause>1) exit;
 
+var cursor = window_get_cursor()
+
+if (global.controle = 1) window_set_cursor(cr_none)
+if (global.controle != 1 and cursor = cr_none and !instance_exists(obj_mod)) window_set_cursor(cr_arrow)
+
 mudando_controle()
 
 colocando_o_controle()

@@ -15,7 +15,7 @@
   "name":"snd_porta_fecha",
   "parent":{
     "name":"Porta",
-    "path":"folders/Sons/Porta.yy",
+    "path":"folders/Sons/Level/Porta.yy",
   },
   "preload":false,
   "resourceType":"GMSound",

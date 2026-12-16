@@ -83,6 +83,7 @@ modi = []
 qtd = 0
 
 trava_qtd = 0
+trava_qtd_ext = 0
 trava_vida = 0
 trava_vida_max = 100
 travou_arma = 0
@@ -540,13 +541,14 @@ atira = function(){
 				randomise()      
 				
 				var vol = 0
+				var trv = trava_qtd + trava_qtd_ext
 				
 				var mirc	= mira			? 2		: 1
 				var mirp	= mira			? 1.25	: 1
 				var mirs	= mira			? 1.5	: 1
 				var mire	= abs(inq)		? 1.15	: 1
 				var mirco	= cor			? 1.45	: 1
-				var mirtr	= mira			? trava_qtd * .75 : trava_qtd
+				var mirtr	= mira			? trv * .75 : trv
 		
 				var sil = i<array_length(global.armas_mods[0]) and array_length(mods)>2 and array_length(global.armas_modn[i][2])>0 and is_array(global.armas_mode[i][2][mods[2]]) and global.armas_mode[i][2][mods[2]][3]=4
 				var fre = i<array_length(global.armas_mods[0]) and array_length(mods)>2 and array_length(global.armas_modn[i][2])>0 and is_array(global.armas_mode[i][2][mods[2]]) and global.armas_mode[i][2][mods[2]][3]=3
@@ -1457,7 +1459,7 @@ inclinando_arma = function(){
 	
 	if (abs(tec)){
 		
-		trava_qtd *= 1.25
+		trava_qtd_ext = trava_qtd * .25
 		
 		with(pai){
 			
@@ -1502,7 +1504,7 @@ desenha_trava_arma = function(){
 		var texto_margy = 20*texto_yesc
 		
 		var cor = [image_blend,c_red]
-		var tex = ["A arma travou, aperte " + global.controles[controles.arma_r][pai.controle][0][0] + " ou " + global.controles[controles.arma_e][pai.controle][0][0],"The gun jammed, press " + global.controles[controles.arma_r][pai.controle][0][0] + " or " + global.controles[controles.arma_e][pai.controle][0][0] + " to fix it"]
+		var tex = ["A arma travou, aperte " + global.controles[controles.arma_r][pai.controle][0][0][global.configs[2][0]] + " ou " + global.controles[controles.arma_e][pai.controle][0][0][global.configs[2][0]],"The gun jammed, press " + global.controles[controles.arma_r][pai.controle][0][0][global.configs[2][0]] + " or " + global.controles[controles.arma_e][pai.controle][0][0][global.configs[2][0]] + " to fix it"]
 		
 		draw_set_halign	(hs[qtd])
 		draw_set_colour	(cor[travou_cor])
@@ -1576,8 +1578,6 @@ desenha_drop = function(){
 	h = clamp(h,0,tamy)
 	
 	draw_set_colour(c_white)
-	
-	show_debug_message(tamx)
 	
 	if (vd > 0) draw_rectangle(min(posx,posx+tamx),posy+(tamy/2)-h,max(posx,posx+tamx),posy+tamy/2,0)
 	

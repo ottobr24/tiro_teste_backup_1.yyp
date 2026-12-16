@@ -698,8 +698,8 @@ reseta_coisas = function(){
 		
 	municao					= global.armas_munc[i]
 	tiro_tempo				= global.armas_cadn[i]
-	prec_menos				= global.zumbi ? global.armas_prec[i]	* 3 : global.armas_prec[i]		* 1.5
-	precin					= global.zumbi ? global.armas_precin[i]	* 5 : global.armas_precin[i]	* 2.5
+	prec_menos				= global.zumbi ? global.armas_prec[i]	* 3 : global.armas_prec[i]		* 2
+	precin					= global.zumbi ? global.armas_precin[i]	* 5 : global.armas_precin[i]	* 3.5
 	coix					= global.armas_coix[i]
 	coiy					= global.armas_coiy[i]
 	dano					= global.zumbi ? global.armas_dano[i] * .65 : global.armas_dano[i] 

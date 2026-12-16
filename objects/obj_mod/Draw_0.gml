@@ -562,4 +562,4 @@ draw_set_font(-1)
 draw_set_halign(-1)
 draw_set_valign(-1)
 
-draw_text(20,20,[lista,clique_ultimo])
+draw_text(20,20,[lista,global.controle])

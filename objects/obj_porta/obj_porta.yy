@@ -14,10 +14,7 @@
     "name":"Level",
     "path":"folders/Objetos/Level.yy",
   },
-  "parentObjectId":{
-    "name":"obj_pai_level",
-    "path":"objects/obj_pai_level/obj_pai_level.yy",
-  },
+  "parentObjectId":null,
   "persistent":false,
   "physicsAngularDamping":0.1,
   "physicsDensity":0.5,
