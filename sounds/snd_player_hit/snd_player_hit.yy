@@ -14,8 +14,8 @@
   "exportDir":"",
   "name":"snd_player_hit",
   "parent":{
-    "name":"Player",
-    "path":"folders/Sons/Player.yy",
+    "name":"Dano",
+    "path":"folders/Sons/Player/Dano.yy",
   },
   "preload":false,
   "resourceType":"GMSound",
