@@ -329,7 +329,13 @@ if (i<array_length(global.armas_mods[0]) and alp){
 							
 						}else{
 							
-							if (!col_mou) lista = -1
+							if (lista = p+1 and controles_mod = 2){ 
+							
+								listan = 0
+								lista = -1
+								break;
+								
+							}
 							
 							if (col_mou){
 								
@@ -342,9 +348,9 @@ if (i<array_length(global.armas_mods[0]) and alp){
 								
 							}
 						}
-					
+						
 						listan = 0
-					
+						
 					}
 				}
 			}
@@ -562,4 +568,4 @@ draw_set_font(-1)
 draw_set_halign(-1)
 draw_set_valign(-1)
 
-draw_text(20,20,[lista,global.controle])
+//draw_text(20,20,[controles_mod,global.controle])

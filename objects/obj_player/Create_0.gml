@@ -60,6 +60,10 @@ qtd				= global.player_ord
 
 interacao_obj	= -4
 
+mxp = mouse_x
+myp = mouse_y
+direc = direction
+
 global.player_ord++
 
 visao_inicio()
@@ -156,11 +160,8 @@ sofrendo_dano = function(){
 		
 		dano = 0
 		
-		//if (instance_exists(dano_pai) and dano_pai.object_index = obj_pai_zumbi){
+		toca_som(snd_player_hit,.65,100,250,,,.15,,0,100)
 			
-			toca_som(snd_player_hit,1,100,250,,,.15,,,65)
-			
-		//}
 	}
 }
 
@@ -192,8 +193,23 @@ movendo = function(andar=1,equip=1){
 	var cv	= cn ? point_distance(0,0,lh,lv)*vel : 0
 	var cd	= cn ? point_direction(0,0,rh		,rv			) : 0
 	
-	var dir = !cn ? point_direction(x,y,mouse_x,mouse_y) : cd
+	var dir = !cn ? point_direction(x,y,mxp,myp) : cd
+
+	if ((!cn and (mxp != mouse_x or myp != mouse_y)) or cn) direc = dir
 	
+	#endregion
+	
+	#region Trava mira
+	
+	var dist = 64
+	var dis = distance_to_point(mxp,myp)
+	
+	if (dis > dist){
+		
+		mxp = x + lengthdir_x(dist,dir)
+		myp = y + lengthdir_y(dist,dir)
+		
+	}
 	#endregion
 	
 	if (co){
@@ -247,7 +263,7 @@ movendo = function(andar=1,equip=1){
 		}
 	}
 	
-    if (!controle) direction = dir
+    if (!controle) direction = direc
     
 	if (equip){
 		
@@ -260,6 +276,10 @@ movendo = function(andar=1,equip=1){
 			
 		}
 	}
+	
+	mxp = mouse_x
+	myp = mouse_y
+
 }
 
 controla_arma = function(){
@@ -272,7 +292,8 @@ controla_arma = function(){
 			arma.pai = id
 			
 			with(arma){
-			
+				
+				cock = 0
 				i = pai.armai
 				
 				qtd = pai.qtd

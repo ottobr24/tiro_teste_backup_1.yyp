@@ -20,6 +20,8 @@ mexe_som = -4
 fim_som = -4
 ding_som = -4
 
+morreu = 0
+
 repeat(qtd){
     
     var tmdx = sprite_width
@@ -50,18 +52,36 @@ repeat(qtd){
 
 abrindo_e_fechando = function(){
 	
+	if (morreu){ 
+		
+		if (mexe_som != -4){ audio_stop_sound(mexe_som) mexe_som = -4 }
+		if (fim_som  != -4){ audio_stop_sound(fim_som ) fim_som  = -4 }
+		if (ding_som != -4){ audio_stop_sound(ding_som) ding_som = -4 }
+		
+		exit;
+	
+	}
+	
+	#region Extra
+	
 	var objs = [obj_player,obj_pai_zumbi,obj_pai_pessoas]
 	
 	checa_timer--
+	
+	#endregion
+	
+	#region Checa abrir ou fechar
 	
 	if (!checa_timer and !aberto){
 		
 		for (var o=0;o<array_length(objs);o++){
 			
 			var dis = instance_exists(objs[o]) ? instance_nearest(x,y,objs[o]) : 1000000
+			var col = distance_to_object(dis)<aberto_dist
 			
-			if (distance_to_object(dis)<aberto_dist){
+			if (col){
 				
+				fim_som = -4
 				abrindo = 1
 				break;
 				
@@ -78,6 +98,12 @@ abrindo_e_fechando = function(){
 		checa_timer = checa_tempo
 		
 	}
+	
+	#endregion
+	
+	#region Timers e sons
+	
+	#region Abrindo timer e sons
 	
 	if (abrindo){
 		
@@ -99,13 +125,18 @@ abrindo_e_fechando = function(){
 		}
 	}
 	
+	#endregion
+	
+	#region Aberto timer e sons
+	
 	if (aberto){
 		
 		aberto_timer--
 		
-		if (!audio_is_playing(fim_som) and reseta and fim_som>-1 and ding_som = -4){ 
+		if (!audio_is_playing(fim_som) and reseta and fim_som != -4 and ding_som = -4){ 
 			
 			ding_som = toca_som(snd_elevador_ding,1.4,175,600,,,.025,,,80)
+			audio_stop_sound(fim_som)
 			fim_som = -4
 			reseta = 0
 			
@@ -113,6 +144,8 @@ abrindo_e_fechando = function(){
 		
 		if (!aberto_timer){
 			
+			mexe_som = -4
+			fim_som = -4
 			ding_som = -4
 			aberto = 0
 			abrindo = 0
@@ -121,9 +154,40 @@ abrindo_e_fechando = function(){
 		}
 	}
 	
+	#endregion
+	
+	#endregion
+	
+	#region Abrindo e fechando de verdade + sons de fechando
+	
+	#region Vars
+	
 	var imx = filhos[0].imx_org
 	var qtd = imx / abrindo_tempo
-	var fim = .7
+	var fim = .8
+	
+	#endregion
+	
+	#region Sons fechando e reseta sons
+	
+	if (filhos[0].image_xscale > imx * fim and !abrindo and mexe_som != -4 and fim_som = -4){
+		
+		fim_som = toca_som(snd_elevador_fecha_fim,1.1,150,550,,,.025,,,80)
+		audio_stop_sound(mexe_som)
+		mexe_som = -4
+		ding_som = -4
+		
+	}
+	
+	if (!audio_is_playing(fim_som) and fim_som){
+		
+		fim_som = -4
+		
+	}
+	
+	#endregion
+	
+	#region Abre e fecha de vdd
 	
 	for (var f=0;f<array_length(filhos);f++){
 		
@@ -146,11 +210,8 @@ abrindo_e_fechando = function(){
 		
 	}
 	
-	if (filhos[0].image_xscale > imx * fim and !abrindo and mexe_som != -4 and fim_som = -4){
-		
-		fim_som = toca_som(snd_elevador_fecha_fim,1.1,150,550,,,.025,,,80)
-		audio_stop_sound(mexe_som)
-		mexe_som = -4
-		
-	}
+	#endregion
+	
+	#endregion
+	
 }

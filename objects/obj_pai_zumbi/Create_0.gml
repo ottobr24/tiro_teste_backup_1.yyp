@@ -1,3 +1,5 @@
+#region Variaveis
+
 visao_inicio()
 
 hitbox = instance_create_layer(x,y,layer,obj_hitbox)
@@ -45,12 +47,14 @@ dano_pai = 0
 dano_ang = 0
 dano_pos = []
 
+#endregion
+
 morrendo = function(){
 	
 	randomise()
 	var chan_a = irandom_range(0,100)
 	
-	var chac_e = 94 - 3 * (instance_number(obj_player)-1)
+	var chac_e = 94 - 2.5 * (instance_number(obj_player)-1)
 	
 	if (chan_a>=chac_e){
 		
@@ -149,7 +153,7 @@ sofrendo_dano = function(){
 		vida-=dano
 		dano = 0
 		
-		toca_som(snd_zumbi_hit,1,150,500,,,.1,,,60)
+		toca_som([snd_zumbi_hit1],2.5,150,500,,,.2,1,,35)
 	
 	}
 }

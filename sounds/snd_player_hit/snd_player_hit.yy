@@ -10,7 +10,7 @@
   "compression":1,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":0.08571429,
+  "duration":1.0,
   "exportDir":"",
   "name":"snd_player_hit",
   "parent":{
@@ -21,6 +21,6 @@
   "resourceType":"GMSound",
   "resourceVersion":"2.0",
   "sampleRate":44100,
-  "soundFile":"snd_player_hit.ogg",
+  "soundFile":"snd_player_hit.wav",
   "volume":1.0,
 }

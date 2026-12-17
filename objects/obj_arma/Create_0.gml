@@ -48,6 +48,7 @@ coiy = 0
 cock = 0
 cock_timer = 0
 cock_tempo = 15
+cock_inicio_timer = 5
 
 cliq = 0
 shak = 0
@@ -625,10 +626,10 @@ atira = function(){
 				if ((rajadas<=0 and global.armas_prep[i]<0) or (prep<=0 and global.armas_prep[i]>0)){ 
 					
 					randomise()
-					var alet = random_range(.8,1.2)
+					var alet = cliq = 0 or global.armas_prep[i] != 0 ? 0 : global.armas_cadr[i]
 					
-					tiro_timer = tiro_tempo//    *alet
-				
+					tiro_timer = irandom_range(tiro_tempo,tiro_tempo + alet)//irandom_range(tiro_tempo,tiro_tempo + alet)
+			
 				}
 		
 				#endregion
@@ -733,7 +734,7 @@ atira = function(){
 					
 					var som = irandom(array_length(som_tiro)-1)
 					
-					sons[0] = toca_som(som_tiro,volu*vol,500,1000,,0,.20,1,,50)
+					sons[0] = toca_som(som_tiro,volu*vol,500,1000,,0,.20,1,,150)
 					fazendo_barulho(x,y,baru,pai)
 				
 				}
@@ -836,6 +837,10 @@ atira = function(){
 
 preparando = function(){
 	
+	cock_inicio_timer -= !global.pause
+	
+	if (cock_inicio_timer = 0) cock = 3
+	
 	if (!cock) cock_timer=0
 	if ( cock) cock_timer++
 	
@@ -896,8 +901,8 @@ preparando = function(){
 		
 		if (i<array_length(global.armas_sons) and array_length(global.armas_sons[i])>1 and (asset_get_type(global.armas_sons[i][1]) == asset_sound or is_array(global.armas_sons[i][1]))){
 			
-			if (cock != 2) sons[1] = toca_som(som_cock,1,75,250,,0,.05,1,,30)
-			if (cock  = 2) sons[1] = toca_som(som_jam ,1,75,250,,0,.05,1,,30)
+			if (cock < 2 ) sons[1] = toca_som(som_cock,1,75,250,,0,.05,1,,30)
+			if (cock >= 2) sons[1] = toca_som(som_jam ,1,75,250,,0,.05,1,,30)
 			if (sem) refff = 1
 			
 			if (global.armas_rext[i]-global.armas_munc[i] = -1 and cock = 1){ 
@@ -940,7 +945,7 @@ preparando = function(){
 					
 						repeat(qtd){
 						
-							toca_som(balas[ind],3.0,60,200,,0,.1,1,,15)
+							toca_som(balas[ind],3.0,60,200,,0,.1,1,,30)
 						
 						}
 					}
@@ -981,6 +986,39 @@ preparando = function(){
 					travou_timer = 0
 			
 				}
+			}
+		}
+		
+		if (cock=3){ 
+			
+			var qtd = part_cock+part_tiro
+			
+			var cabe = i<array_length(global.armas_sprf)
+			
+			var mod_i = mods[4] < 0 ? 0 : mods[4]
+			var spr_i = modi[4]
+			
+			var cla_i = clamp(mod_i,0,array_length(global.armas_sprf[i])-1)
+			
+			var espr = asset_get_type(global.armas_sprf[i][cla_i]) == asset_sprite and pode_tirof and tem_pente
+			
+			if (espr){
+			
+				var _x = x + lengthdir_x(sprite_width/3,direction)
+				var _y = y + lengthdir_y(sprite_width/3,direction)
+			
+				seta_part("cria_tirof",_x,_y,[1,1],global.armas_sprf[i][cla_i],c_white,dirp,[6,6],[image_xscale,image_xscale],[1,1],20,[3,3],spr_i,0)
+			
+				pode_tirof = 0
+				tem_pente = 0
+			
+			}	
+			
+			if (i<array_length(global.armas_sons) and array_length(global.armas_sons[i])>6 and asset_get_type(global.armas_sons[i][6]) == asset_sound){ 
+	
+				sons[6] = toca_som(global.armas_sons[i][6],1,75,250,,0,.1,0,,30)
+				refff = 0
+			
 			}
 		}
 		
@@ -1111,7 +1149,7 @@ recarrega = function(){
 				
 				repeat(1){
 					
-					toca_som(balas[ind],3.0,60,200,,0,.1,1,,15)
+					toca_som(balas[ind],3.0,60,200,,0,.1,1,,30)
 					
 				}
 			}
@@ -1152,8 +1190,12 @@ recarrega = function(){
 				
 			}
 			
+			randomise()
+			var alet = cliq = 0 or global.armas_prep[i] != 0 ? 0 : global.armas_cadr[i]
+			
+			tiro_timer = irandom_range(tiro_tempo,tiro_tempo + alet)
+			
 			tiro = clamp(tiro,0,municao)
-			tiro_timer = tiro_tempo
 			recarregando_timer = recarregando_tempo
 			
 			var munt = rext == 1 ? tiro >= municao : tiro >= municao-1
@@ -1200,7 +1242,7 @@ recarrega = function(){
 			
 				repeat(munp){
 				
-					toca_som(balas[ind],3.0,60,200,,0,.1,1,,15)
+					toca_som(balas[ind],3.0,60,200,,0,.1,1,,30)
 				
 				}
 			}
@@ -1232,7 +1274,12 @@ recarrega = function(){
 		
 		recarregando=0
 		recarregando_timer = recarregando_tempo-1
-		tiro_timer = tiro_tempo
+		
+		randomise()
+		var alet = cliq = 0 or global.armas_prep[i] != 0 ? 0 : global.armas_cadr[i]
+		
+		tiro_timer = irandom_range(tiro_tempo,tiro_tempo + alet)
+			
 		rajando_timer = rajadas_tempo
 		cock = 1
 		
@@ -1450,10 +1497,13 @@ inclinando_arma = function(){
 	var pes_max = .025 
 	var pes = pes_min - peso / 20
 	
-	if (tec1p) inclina_arma_cima = 1
-	if (tec1s) inclina_arma_cima = 0
-	if (tec2p) inclina_arma_baixo = 1
-	if (tec2s) inclina_arma_baixo = 0
+	var som_cmc = array_length(sons) <= 7 or !audio_is_playing(sons[7])
+	var som_fim = 1//array_length(sons) < 7 or !audio_is_playing(sons[7])
+	
+	if (tec1p){ inclina_arma_cima = 1  if (som_cmc){							sons[7] = toca_som(snd_arma_inc_cmc,1,50,230,,,.15,,1,60) } }
+	if (tec1s){ inclina_arma_cima = 0  if (som_fim){ audio_stop_sound(sons[7])	sons[7] = toca_som(snd_arma_inc_fim,1,50,230,,,.15,,1,60) } }
+	if (tec2p){ inclina_arma_baixo = 1 if (som_cmc){							sons[7] = toca_som(snd_arma_inc_cmc,1,50,230,,,.15,,1,60) } }
+	if (tec2s){ inclina_arma_baixo = 0 if (som_fim){ audio_stop_sound(sons[7])	sons[7] = toca_som(snd_arma_inc_fim,1,50,230,,,.15,,1,60) } }
 	
 	peso_ext = 0
 	

@@ -1,7 +1,6 @@
 #region Extras
 
 window_set_cursor(cr_none)
-toca_som(snd_musica_menu,3,10000,10000,,1,,,,,1)
 
 if (array_length(global.armas_mods) = 0){
 
@@ -45,10 +44,12 @@ if (array_length(global.armas_mods) = 0){
 	}
 }
 
-if (file_exists(global.save_ling				)) carregando_idioma()
-if (file_exists(global.saves[global.savei][0]	)) carregando()
-		
+if (file_exists(global.save_ling				) and global.inicio) carregando_idioma()
+if (file_exists(global.saves[global.savei][0]	) and global.inicio) carregando()
+	
+toca_som(snd_musica_menu,3,10000,10000,,1,,,,,1)
 ace_seta()
+global.inicio = 0
 
 if (file_exists(global.save_ling) or file_exists(global.saves[global.savei][0]	)){
 	
@@ -1146,6 +1147,10 @@ usando_o_menu = function(){
 							
 							randomise()
 							var r = irandom(array_length(global.levels_zumbi)-1)
+							
+							if (keyboard_check(ord("1"))) r = 1 - 1
+							if (keyboard_check(ord("2"))) r = 2 - 1
+							if (keyboard_check(ord("3"))) r = 3 - 1
 							
 							global.destino = global.levels_zumbi[r]//rm_teste
 							

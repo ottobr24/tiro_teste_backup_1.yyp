@@ -62,6 +62,7 @@ abrindo_a_modificacao = function(){
 				}
 			}
 			
+			global.controle = cn
 			global.mods_atualiza = 5
 			global.pause = 2
 			obj_camera.roo = 1

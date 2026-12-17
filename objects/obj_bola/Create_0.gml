@@ -13,7 +13,7 @@ danos	= global.parts_danos[objetos.bola]
 dano_som = snd_bola_hit
 som_minx = 350
 som_maxx = 800
-som_vol  = 1.5
+som_vol  = 3.5
 
 sendo_empurrado = function(){
 	

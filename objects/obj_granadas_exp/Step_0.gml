@@ -1,8 +1,7 @@
 if (global.pause) exit;
 
 global.shake+=2 * global.shakes[global.configs[1][0]]    
-vel = 12/60
-ii += vel
+ii += 12/60
 
 if (ii>= sprite_get_number(sprite_index)){
 	
@@ -26,6 +25,8 @@ if (place_meeting(x,y,global.parts_tiro)){
 		obj = obj2
 		
 		if (!ds_list_find_index(atacados,obj)){
+			
+			tiro_particula(obj.x,obj.y,obj,12)
 			
 			ds_list_add(atacados,obj)
 			obj.vida-=dano

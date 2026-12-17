@@ -385,10 +385,10 @@ atira = function(){
 				if ((rajadas<=0 and global.armas_prep[i]<0) or (prep<=0 and global.armas_prep[i]>0)){ 
 					
 					randomise()
-					var alet = random_range(.8,1.2)
+					var alet = cliq = 0 or prep ? 0 : global.armas_cadr[i]
 					
-					tiro_timer = tiro_tempo//    *alet
-				
+					tiro_timer = irandom_range(tiro_tempo,tiro_tempo + alet)
+			
 				}
 		
 				if (!tiro){ 
@@ -422,7 +422,7 @@ atira = function(){
 					}
 				}
 				
-				if (i<array_length(global.armas_sons) and array_length(global.armas_sons[i])>0 and (asset_get_type(global.armas_sons[i][0]) == asset_sound or is_array(global.armas_sons[i][0]))) sons[0] = toca_som(som_tiro,volu*vol,500,1200,,0,.20,1,,25)
+				if (i<array_length(global.armas_sons) and array_length(global.armas_sons[i])>0 and (asset_get_type(global.armas_sons[i][0]) == asset_sound or is_array(global.armas_sons[i][0]))) sons[0] = toca_som(som_tiro,volu*vol,500,1200,,0,.20,1,,125)
 				
 				fazendo_barulho(x,y,global.armas_baru[i],pai)
 				
@@ -479,7 +479,7 @@ preparando = function(){
 		
 			repeat(part_cock){
 			
-				toca_som(balas[ind],3.0,60,200,,0,.1,1,,5)
+				toca_som(balas[ind],3.0,60,200,,0,.1,1,,10)
 			
 			}
 		}
@@ -590,7 +590,7 @@ recarrega = function(){
 				
 				repeat(1){
 					
-					toca_som(balas[ind],3.0,60,200,,0,.1,1,,5)
+					toca_som(balas[ind],3.0,60,200,,0,.1,1,,10)
 					
 				}
 			}
@@ -618,7 +618,12 @@ recarrega = function(){
 			if (!modo) tiro += rext// - munc
 			if ( modo) tirg += mung// - munc
 			tiro = clamp(tiro,0,municao)
-			tiro_timer = tiro_tempo
+			
+			randomise()
+			var alet = cliq = 0 or prep ? 0 : global.armas_cadr[i]
+			
+			tiro_timer = irandom_range(tiro_tempo,tiro_tempo + alet)
+			
 			recarregando_timer = recarregando_tempo
 			
 			var munt = rext == 1 ? tiro >= municao : tiro >= municao-1
@@ -648,7 +653,7 @@ recarrega = function(){
 			
 				repeat(munp){
 				
-					toca_som(balas[ind],3.0,60,200,,0,.1,1,,5)
+					toca_som(balas[ind],3.0,60,200,,0,.1,1,,10)
 				
 				}
 			}
@@ -666,7 +671,12 @@ recarrega = function(){
 		
 		recarregando=0
 		recarregando_timer = recarregando_tempo-1
-		tiro_timer = tiro_tempo
+		
+		randomise()
+		var alet = cliq = 0 or prep ? 0 : global.armas_cadr[i]
+		
+		tiro_timer = irandom_range(tiro_tempo,tiro_tempo + alet)
+			
 		rajando_timer = rajadas_tempo
 		cock = 1
 		

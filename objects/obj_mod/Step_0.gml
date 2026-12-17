@@ -11,9 +11,17 @@ var cursor = window_get_cursor()
 if (global.controle = 1) window_set_cursor(cr_none)
 if (global.controle != 1 and cursor = cr_none and !instance_exists(obj_mod)) window_set_cursor(cr_arrow)
 
-if (key) controles_mod = 0
-if (con) controles_mod = 1
-if (mou) controles_mod = 2
+if (instance_number(obj_player) = 1){ 
+	
+	checa_controle(mxp,myp)
+
+}else{
+
+	if (key) controles_mod = 0
+	if (con) controles_mod = 1
+	if (mou) controles_mod = 2
+
+}
 
 mxp = device_mouse_x_to_gui(0)
 myp = device_mouse_y_to_gui(0)
@@ -432,11 +440,14 @@ if(lista){
 			}
 		}
 		
-		lista = -1
-		listai = 0
-		listan = 0
-		enter = 1
+		if (controles_mod != 2){
+			
+			lista = -1
+			listai = 0
+			listan = 0
+			enter = 1
 		
+		}
 	}
 	
 	if (cim_tec and lista){
