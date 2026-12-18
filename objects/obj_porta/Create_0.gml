@@ -15,10 +15,11 @@ tecla_pressionada = [0,0]
 player_prox = -4
 chute_tempo = 30
 chutou = 0
-som = [0,0,0,0,0]
+som = [0,0,0,0,-4,-4]
 sou_eu = 0 
 perto = 0
-	
+chiando_i = 0
+
 abrindo_e_sendo_empurrada = function(){
 	
 	if (instance_exists(obj_player)){
@@ -102,7 +103,17 @@ abrindo_e_sendo_empurrada = function(){
 						fra -= h*2
 						fra -= v*2 //ddadwadlengthdir_y(v*2,dir)
 						mudando = 0
-			
+						
+						if (som[4] = -4 and image_angle + fra = clamp(image_angle + fra,ima_org-90,ima_org+90)){ 
+							
+							//randomise()
+							//
+							//var sons_cmc = [snd_porta_chiado_cmc1,snd_porta_chiado_cmc2]
+							//
+							//chiando_i = 0//irandom(array_length(sons_cmc) - 1)
+							//som[4] = toca_som(sons_cmc[chiando_i],1,45,150,,,.1,,,30)
+							
+						}
 					}
 		
 					qtd = 0
@@ -240,7 +251,9 @@ abrindo_e_sendo_empurrada = function(){
 		}
 	
 		#endregion
-	
+		
+		var fra_org = fra
+		
 		image_angle+=frc
 		image_angle = lerp(image_angle,image_angle+fra,0.1)
 		fra = lerp(fra,0,0.1)
@@ -254,6 +267,19 @@ abrindo_e_sendo_empurrada = function(){
 		}
 	
 		frc = lerp(frc,0,0.1)
+		
+		if (fra <= 0.5 and som[4] != -4 and som[5] = -4){
+			
+			var sons_fim = [snd_porta_chiado_fim1,snd_porta_chiado_fim2]
+			
+			audio_stop_sound(som[4])
+			som[4] = -4
+			som[5] = toca_som(sons_fim[chiando_i],1,45,150,,,.1,,,30)
+			
+		}
+		
+		if (som[5] != -4 and !audio_is_playing(som[5])) som[5] = -4
+		
 		image_angle = clamp(image_angle,ima_org-90,ima_org+90)
 	
 	}
@@ -296,11 +322,12 @@ pressionando_tecla = function(){
 	var ct = instance_exists(obj_player) and variable_instance_exists(prx,"controle") ? prx.controle : 0
 	var cn = ct
 	var tec_a = usa_controle(controles.anda_f,0,,prx.controle) //!cn ? keyboard_check(ord(tecla_abrir[0])) : gamepad_button_check(0,tecla_abrir[1])
+	var tec_s = usa_controle(controles.anda_f,2,,prx.controle) //!cn ? keyboard_check(ord(tecla_abrir[0])) : gamepad_button_check(0,tecla_abrir[1])
 	
 	if (!cn and tec_a and !chutou) tecla_pressionada[0] += tec_a
 	if ( cn and tec_a and !chutou) tecla_pressionada[1] += tec_a
 	
-	if (!tec_a){ 
+	if (tec_s){ 
 		
 		tecla_pressionada[cn] = 0
 		chutou = 0

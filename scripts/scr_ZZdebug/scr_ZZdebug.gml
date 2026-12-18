@@ -47,6 +47,7 @@ function debugando_acessorios(){
 					show_debug_message([[global.armas_nome[i1],i2,i3],ace[27]			])
 					show_debug_message([[global.armas_nome[i1],i2,i3],ace[28]			])
 					show_debug_message([[global.armas_nome[i1],i2,i3],ace[29]			])
+					show_debug_message([[global.armas_nome[i1],i2,i3],ace[30]			])
 					
 				}
 			}

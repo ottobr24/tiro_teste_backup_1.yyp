@@ -20,6 +20,9 @@ correndo		=	0
 correndo_tempo	=	15
 correndo_timer	=	correndo_tempo
 
+anda_som_tempo	=	16
+anda_som_timer	=	anda_som_tempo
+
 estado			=	0
 estado_txt		=	""
 				
@@ -50,18 +53,23 @@ coid			=	0
 dano			=	0
 dano_pai		=	-4
 				
-colisao			= [] array_copy(colisao,0,adiciona_na_array(global.colisao_normal,obj_colisao),0,array_length(global.colisao_normal))
-				
-equipado		= 1
-				
-controle		= global.players = 1 ? global.controle : 1
-				
-qtd				= global.player_ord
-
-interacao_obj	= -4
+colisao			=	[] array_copy(colisao,0,adiciona_na_array(global.colisao_normal,obj_colisao),0,array_length(global.colisao_normal))
+colidiu			=	0
+			
+equipado		=	1
+					
+controle		=	global.players = 1 ? global.controle : 1
+					
+qtd				=	global.player_ord
+					
+interacao_obj	=	-4
 
 mxp = mouse_x
 myp = mouse_y
+mxp2 = mouse_x
+myp2 = mouse_y
+mxp3 = 0
+myp3 = 0
 direc = direction
 
 global.player_ord++
@@ -160,7 +168,7 @@ sofrendo_dano = function(){
 		
 		dano = 0
 		
-		toca_som(snd_player_hit,.65,100,250,,,.15,,0,100)
+		toca_som(snd_player_hit,.3,100,250,,,.15,,0,100)
 			
 	}
 }
@@ -193,30 +201,51 @@ movendo = function(andar=1,equip=1){
 	var cv	= cn ? point_distance(0,0,lh,lv)*vel : 0
 	var cd	= cn ? point_direction(0,0,rh		,rv			) : 0
 	
-	var dir = !cn ? point_direction(x,y,mxp,myp) : cd
-
-	if ((!cn and (mxp != mouse_x or myp != mouse_y)) or cn) direc = dir
+	var mx = display_mouse_get_x()
+	var my = display_mouse_get_y()
 	
 	#endregion
 	
 	#region Trava mira
 	
-	var dist = 64
-	var dis = distance_to_point(mxp,myp)
+	var difx = abs(mxp - mx) > 300 ? 0 : mxp - mx
+	var dify = abs(myp - my) > 300 ? 0 : myp - my
 	
+	mxp3 = difx
+	myp3 = dify
+	
+	mxp2 -= mxp3
+	myp2 -= myp3
+	
+	var mir = arma = -4 or !instance_exists(arma) or !arma.mira ? [mxp2,myp2] : [mx,my]
+	
+	var dist = 96
+	var dis = point_distance(x,y,mxp2,myp2)
+	
+	var dir = !cn ? point_direction(x,y,mir[0],mir[1]) : cd
+
 	if (dis > dist){
 		
-		mxp = x + lengthdir_x(dist,dir)
-		myp = y + lengthdir_y(dist,dir)
+		mxp2 = x + lengthdir_x(dist - 1,dir)
+		myp2 = y + lengthdir_y(dist - 1,dir)
 		
 	}
+	
+	direc = dir
+	
 	#endregion
+	
+	#region Correndo
 	
 	if (co){
 		
 		correndo =! correndo
 		
 	}
+	
+	#endregion
+	
+	#region Seta dir 1
 	
     if (!controle) direction = point_direction(0,0,(d-a)*vel,(s-w)*vel	)
     
@@ -231,26 +260,65 @@ movendo = function(andar=1,equip=1){
 		
 	}
 	
-    if (((d or a or w or s) or cn) and andar){
+	#endregion
+	
+	#region Piso Som
+	
+	if (!anda_som_timer){
+		
+		randomise()
+		
+		var obj = instance_place(x,y,global.colisao_materiais_piso)
+		var ind = obj != -4 ? achando_na_array(global.colisao_materiais_piso,obj.object_index) : -1
+		
+		if (ind > -1){
+			
+			toca_som(global.colisao_materiais_sons[ind],global.colisao_materiais_vol[ind],30,100,,,.35,,0,25)
+			
+		}
+		
+		anda_som_timer = irandom_range(anda_som_tempo-3,anda_som_tempo+3)
+		
+	}
+	
+	#endregion
+	
+	#region Andando e parando
+	
+    if (((d or a or w or s) or (lv > .2 or lh > .2)) and andar){
         
 		if (!controle){
 		
-	      hspd = lerp(hspd,lengthdir_x(vel,point_direction(0,0,(d-a)*vel,(s-w)*vel))*!global.pause,.15) 
-	      vspd = lerp(vspd,lengthdir_y(vel,point_direction(0,0,(d-a)*vel,(s-w)*vel))*!global.pause,.15)
+			hspd = lerp(hspd,lengthdir_x(vel,point_direction(0,0,(d-a)*vel,(s-w)*vel))*!global.pause,.15) 
+			vspd = lerp(vspd,lengthdir_y(vel,point_direction(0,0,(d-a)*vel,(s-w)*vel))*!global.pause,.15)
         
+			if (!colidiu) anda_som_timer -= 1
+			
+			if (!difx) mxp3 += hspd
+			if (!dify) myp3 += vspd
+			
 		}else{
 		
 	        hspd = lerp(hspd,lengthdir_x(cv,point_direction(0,0,lh		,lv			))*!global.pause,.15) 
 	        vspd = lerp(vspd,lengthdir_y(cv,point_direction(0,0,lh		,lv			))*!global.pause,.15)
-        
+			
+			if (!colidiu) anda_som_timer -= cv / vel
+			
 		}
+		
     }else{
 		
 		hspd = lerp(hspd,0,.1)
 		vspd = lerp(vspd,0,.1)
-
+		
+		anda_som_timer = anda_som_tempo / 4
+		
 	}
     
+	#endregion
+
+	#region Parando de correr
+	
 	if (abs(hspd) + abs(vspd) < .25 or co2){
 		
 		correndo_timer--
@@ -263,8 +331,16 @@ movendo = function(andar=1,equip=1){
 		}
 	}
 	
+	#endregion
+	
+	#region Dir2
+	
     if (!controle) direction = direc
     
+	#endregion
+	
+	#region Equipa e desaquipa arma
+	
 	if (equip){
 		
 		if (e){ 
@@ -277,9 +353,15 @@ movendo = function(andar=1,equip=1){
 		}
 	}
 	
-	mxp = mouse_x
-	myp = mouse_y
-
+	#endregion
+	
+	#region Extras
+	
+	mxp = mx
+	myp = my
+	
+	#endregion
+	
 }
 
 controla_arma = function(){
@@ -588,6 +670,11 @@ colidindo = function(){
 	
 	var sw = sprite_width/2
 	var sh = sprite_height/2
+	var som = 1
+	var col_qtd = 7
+	
+	colidiu--
+	colidiu = clamp(colidiu,0,col_qtd)
 	
 	#endregion
 	
@@ -608,6 +695,9 @@ colidindo = function(){
 		}
 		
 		hspd=0
+		if ( variable_instance_exists(o,"bate_som") and som and !colidiu) toca_som(o.bate_som,.5,35,100,,,.25,,0,20)
+		som = 0
+		colidiu += col_qtd
 		
 	}
 	
@@ -636,6 +726,9 @@ colidindo = function(){
 		}
 		
 		vspd = 0
+		if ( variable_instance_exists(o,"bate_som") and som and !colidiu) toca_som(o.bate_som,.5,35,100,,,.25,,0,20)
+		som = 0
+		colidiu += col_qtd
 		
 	}
 	

@@ -27,3 +27,8 @@ gamepad_set_vibration(0,vib_e,vib_d)
 
 vib_e = lerp(vib_e,0,.35)
 vib_d = lerp(vib_d,0,.35)
+
+if (display_mouse_get_x() >= display_get_width() - 1	) display_mouse_set(10							,display_mouse_get_y()		)
+if (display_mouse_get_x() <= 0							) display_mouse_set(display_get_width() - 10	,display_mouse_get_y()		)
+if (display_mouse_get_y() >= display_get_height() - 1	) display_mouse_set(display_mouse_get_x()		,10							)
+if (display_mouse_get_y() <= 0							) display_mouse_set(display_mouse_get_x()		,display_get_height() - 10	)

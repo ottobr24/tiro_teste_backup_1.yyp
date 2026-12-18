@@ -1,6 +1,6 @@
 {
   "$GMSound":"v2",
-  "%Name":"snd_porta_chiado",
+  "%Name":"snd_player_piso_grama2",
   "audioGroupId":{
     "name":"audiogroup_default",
     "path":"audiogroups/audiogroup_default",
@@ -10,17 +10,17 @@
   "compression":1,
   "compressionQuality":4,
   "conversionMode":0,
-  "duration":1.023424,
+  "duration":0.58780044,
   "exportDir":"",
-  "name":"snd_porta_chiado",
+  "name":"snd_player_piso_grama2",
   "parent":{
-    "name":"Porta",
-    "path":"folders/Sons/Level/Porta.yy",
+    "name":"Grama",
+    "path":"folders/Sons/Player/Piso/Grama.yy",
   },
   "preload":false,
   "resourceType":"GMSound",
   "resourceVersion":"2.0",
   "sampleRate":44100,
-  "soundFile":"snd_porta_chiado.wav",
+  "soundFile":"snd_player_piso_grama2.wav",
   "volume":1.0,
 }

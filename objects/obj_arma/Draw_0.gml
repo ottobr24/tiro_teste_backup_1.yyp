@@ -16,6 +16,7 @@ desenha_sprite()
 desenha_modificacao()
 desenha_fogo()
 desenha_drop()
+desenha_mao()
 
 if (global.debug){
 	

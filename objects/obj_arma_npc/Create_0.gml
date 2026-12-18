@@ -472,14 +472,13 @@ preparando = function(){
 		
 		if (part_cock){
 		
-			var balas = [snd_bala_caindo_1,snd_bala_caindo_2,snd_bala_caindo_3,snd_bala_caindo_4,snd_bala_caindo_5,snd_bala_caindo_6,snd_bala_caindo_7,snd_bala_caindo_8,snd_bala_caindo_9,snd_bala_caindo_10,snd_bala_caindo_11,snd_bala_caindo_12,snd_bala_caindo_13,snd_bala_caindo_14]
-			var ind = irandom_range(0,array_length(sons)-1)
+			var ind = irandom_range(0,array_length(global.balas_sons)-1)
 					
 			if (poc) seta_part("cria_tiro",x,y,[part_cock,part_cock],global.tiros_part[i],c_white,dirp,[tiiv,tiiv],[image_xscale*1,image_xscale*1.25],[image_xscale*1,image_xscale*1.25],45,[tiiv/2,tiiv/2],0,0)
 		
 			repeat(part_cock){
 			
-				toca_som(balas[ind],3.0,60,200,,0,.1,1,,10)
+				toca_som(global.balas_sons[ind],3.0,60,200,,0,.1,1,,10)
 			
 			}
 		}
@@ -582,15 +581,14 @@ recarrega = function(){
 				
 				randomise()
 				
-				var balas = [snd_bala_caindo_1,snd_bala_caindo_2,snd_bala_caindo_3,snd_bala_caindo_4,snd_bala_caindo_5,snd_bala_caindo_6,snd_bala_caindo_7,snd_bala_caindo_8,snd_bala_caindo_9,snd_bala_caindo_10,snd_bala_caindo_11,snd_bala_caindo_12,snd_bala_caindo_13,snd_bala_caindo_14]
-				var ind = irandom_range(0,array_length(sons)-1)
+				var ind = irandom_range(0,array_length(global.balas_sons)-1)
 					
 				tiro--
 				seta_part("cria_tiro",x,y,[1,1],global.tiros_part[i],c_white,dirt,[tiro_v,tiro_v],[image_xscale*1,image_xscale*1.25],[image_xscale*1,image_xscale*1.25],45,[tiro_v/2,tiro_v/2],0,0)
 				
 				repeat(1){
 					
-					toca_som(balas[ind],3.0,60,200,,0,.1,1,,10)
+					toca_som(global.balas_sons[ind],3.0,60,200,,0,.1,1,,10)
 					
 				}
 			}
@@ -646,14 +644,13 @@ recarrega = function(){
 			
 				randomise()
 			
-				var balas = [snd_bala_caindo_1,snd_bala_caindo_2,snd_bala_caindo_3,snd_bala_caindo_4,snd_bala_caindo_5,snd_bala_caindo_6,snd_bala_caindo_7,snd_bala_caindo_8,snd_bala_caindo_9,snd_bala_caindo_10,snd_bala_caindo_11,snd_bala_caindo_12,snd_bala_caindo_13,snd_bala_caindo_14]
-				var ind = irandom_range(0,array_length(sons)-1)
+				var ind = irandom_range(0,array_length(global.balas_sons)-1)
 					
 				seta_part("cria_tiro",x,y,[munp,munp],global.tiros_part[i],c_white,dirp,[tiiv,tiiv],[image_xscale*1,image_xscale*1.25],[image_xscale*1,image_xscale*1.25],45,[tiiv/2,tiiv/2],0,0)
 			
 				repeat(munp){
 				
-					toca_som(balas[ind],3.0,60,200,,0,.1,1,,10)
+					toca_som(global.balas_sons[ind],3.0,60,200,,0,.1,1,,10)
 				
 				}
 			}

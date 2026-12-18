@@ -144,7 +144,6 @@ function checa_controle(mox,moy){
 	if (mox != dmox or moy != dmoy or keyboard_check(vk_anykey) or mouse_check_button_pressed(mb_any)){ 
 		
 		global.controle = 0
-		show_debug_message(["a",get_timer()])
 		
 	}
 	

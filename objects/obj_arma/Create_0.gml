@@ -124,6 +124,10 @@ dropa_arma_tempo = 60
 inclina_arma_cima = 0
 inclina_arma_baixo = 0
 
+mao_tempo = 5
+mao_timer = mao_tempo
+mao_index = 0
+
 ct = 0
 cn = 0
 
@@ -294,6 +298,42 @@ desenha_sprite = function(){
 
 desenha_mao = function(){
 	
+	if (!global.mao_desenha) exit;
+	
+	mao_timer -= !global.pause
+	
+	ct = instance_exists(pai) and variable_instance_exists(pai,"controle") ? pai.controle : 0
+	cn = ct and gamepad_is_connected(0)
+	
+	var mao_spr = global.armas_maos[i]
+	var mao_x = global.armas_maox[i]
+	var mao_y = global.armas_maoy[i]
+	var mao_iit = usa_controle(controles.arma_a,0,,cn)
+	var mao_iir = 0
+	
+	if (array_length(sons) > 1 and audio_is_playing(sons[1])) mao_iir = 1 
+	if (array_length(sons) > 2 and audio_is_playing(sons[2])) mao_iir = 2
+	
+	if (mao_iit = 1 and mao_index = 0){ 
+		
+		mao_index = mao_iit
+		mao_timer = mao_tempo
+		
+	}
+	
+	if (mao_iit = 0 and mao_index = 1 and !mao_timer) mao_index = mao_iit
+	
+	if (mao_spr != -4){
+			
+		var mao_x1 = x + lengthdir_x(mao_x[0] * image_xscale,image_angle) + lengthdir_x(mao_y[0],image_angle - 90)
+		var mao_y1 = y + lengthdir_y(mao_x[0] * image_xscale,image_angle) + lengthdir_y(mao_y[0],image_angle - 90)
+		var mao_x2 = x + lengthdir_x(mao_x[1] * image_xscale,image_angle) + lengthdir_x(mao_y[1],image_angle - 90)
+		var mao_y2 = y + lengthdir_y(mao_x[1] * image_xscale,image_angle) + lengthdir_y(mao_y[1],image_angle - 90)
+		
+		draw_sprite_ext(mao_spr[0],mao_index,mao_x1,mao_y1,image_xscale,image_yscale,image_angle,pai.image_blend,image_alpha)
+		draw_sprite_ext(mao_spr[1],mao_iir	,mao_x2,mao_y2,image_xscale,image_yscale,image_angle,pai.image_blend,image_alpha)
+		
+	}
 }
 
 desenha_modificacao = function(){
@@ -683,14 +723,13 @@ atira = function(){
 				
 				if (part_tiro){ 
 					
-					var balas = [snd_bala_caindo_1,snd_bala_caindo_2,snd_bala_caindo_3,snd_bala_caindo_4,snd_bala_caindo_5,snd_bala_caindo_6,snd_bala_caindo_7,snd_bala_caindo_8,snd_bala_caindo_9,snd_bala_caindo_10,snd_bala_caindo_11,snd_bala_caindo_12,snd_bala_caindo_13,snd_bala_caindo_14]
-					var ind = irandom_range(0,array_length(sons)-1)
+					var ind = irandom_range(0,array_length(global.balas_sons)-1)
 					
 					seta_part("cria_tiro",tx,ty,[part_tiro,part_tiro],tiro_spr,c_white,dirp,[tiiv,tiiv],[image_xscale*1,image_xscale*1.25],[1,1.25],45,[tiiv/2,tiiv/2],0,0)
 					
 					repeat(part_tiro){
 						
-						toca_som(balas[ind],3.0,60,200,,0,.1,0,,10)
+						toca_som(global.balas_sons[ind],3.0,60,200,,0,.1,0,,10)
 						
 					}
 				}
@@ -839,7 +878,7 @@ preparando = function(){
 	
 	cock_inicio_timer -= !global.pause
 	
-	if (cock_inicio_timer = 0) cock = 3
+	if (cock_inicio_timer = 0 and pai.qtd = 0) cock = 3
 	
 	if (!cock) cock_timer=0
 	if ( cock) cock_timer++
@@ -877,8 +916,7 @@ preparando = function(){
 			
 			randomise()
 			
-			var balas = [snd_bala_caindo_1,snd_bala_caindo_2,snd_bala_caindo_3,snd_bala_caindo_4,snd_bala_caindo_5,snd_bala_caindo_6,snd_bala_caindo_7,snd_bala_caindo_8,snd_bala_caindo_9,snd_bala_caindo_10,snd_bala_caindo_11,snd_bala_caindo_12,snd_bala_caindo_13,snd_bala_caindo_14]
-			var ind = irandom_range(0,array_length(sons)-1)
+			var ind = irandom_range(0,array_length(global.balas_sons)-1)
 					
 			var sprh = sprite_width*image_xscale
 			var dirp2 = image_xscale!=1 ? direction+90 : direction-90
@@ -891,7 +929,7 @@ preparando = function(){
 			
 			repeat(part_cock){
 				
-				toca_som(balas[ind],3.0,60,200,,0,.1,1,,30)
+				toca_som(global.balas_sons[ind],3.0,60,200,,0,.1,1,,30)
 				
 			}
 					
@@ -927,8 +965,7 @@ preparando = function(){
 					
 					randomise()
 					
-					var balas = [snd_bala_caindo_1,snd_bala_caindo_2,snd_bala_caindo_3,snd_bala_caindo_4,snd_bala_caindo_5,snd_bala_caindo_6,snd_bala_caindo_7,snd_bala_caindo_8,snd_bala_caindo_9,snd_bala_caindo_10,snd_bala_caindo_11,snd_bala_caindo_12,snd_bala_caindo_13,snd_bala_caindo_14]
-					var ind = irandom_range(0,array_length(sons)-1)
+					var ind = irandom_range(0,array_length(global.balas_sons)-1)
 					
 					var sprh = sprite_width*image_xscale
 					var dirp2 = image_xscale!=1 ? direction+90 : direction-90
@@ -945,7 +982,7 @@ preparando = function(){
 					
 						repeat(qtd){
 						
-							toca_som(balas[ind],3.0,60,200,,0,.1,1,,30)
+							toca_som(global.balas_sons[ind],3.0,60,200,,0,.1,1,,30)
 						
 						}
 					}
@@ -991,35 +1028,15 @@ preparando = function(){
 		
 		if (cock=3){ 
 			
-			var qtd = part_cock+part_tiro
+			//var qtd = part_cock+part_tiro
+			//
+			//var cabe = i<array_length(global.armas_sprf)
+			//
+			//var mod_i = mods[4] < 0 ? 0 : mods[4]
+			//var spr_i = modi[4]
+			//
+			//var cla_i = clamp(mod_i,0,array_length(global.armas_sprf[i])-1)
 			
-			var cabe = i<array_length(global.armas_sprf)
-			
-			var mod_i = mods[4] < 0 ? 0 : mods[4]
-			var spr_i = modi[4]
-			
-			var cla_i = clamp(mod_i,0,array_length(global.armas_sprf[i])-1)
-			
-			var espr = asset_get_type(global.armas_sprf[i][cla_i]) == asset_sprite and pode_tirof and tem_pente
-			
-			if (espr){
-			
-				var _x = x + lengthdir_x(sprite_width/3,direction)
-				var _y = y + lengthdir_y(sprite_width/3,direction)
-			
-				seta_part("cria_tirof",_x,_y,[1,1],global.armas_sprf[i][cla_i],c_white,dirp,[6,6],[image_xscale,image_xscale],[1,1],20,[3,3],spr_i,0)
-			
-				pode_tirof = 0
-				tem_pente = 0
-			
-			}	
-			
-			if (i<array_length(global.armas_sons) and array_length(global.armas_sons[i])>6 and asset_get_type(global.armas_sons[i][6]) == asset_sound){ 
-	
-				sons[6] = toca_som(global.armas_sons[i][6],1,75,250,,0,.1,0,,30)
-				refff = 0
-			
-			}
 		}
 		
 		cock = 0
@@ -1141,15 +1158,14 @@ recarrega = function(){
 				
 				randomise()
 				
-				var balas = [snd_bala_caindo_1,snd_bala_caindo_2,snd_bala_caindo_3,snd_bala_caindo_4,snd_bala_caindo_5,snd_bala_caindo_6,snd_bala_caindo_7,snd_bala_caindo_8,snd_bala_caindo_9,snd_bala_caindo_10,snd_bala_caindo_11,snd_bala_caindo_12,snd_bala_caindo_13,snd_bala_caindo_14]
-				var ind = irandom_range(0,array_length(sons)-1)
+				var ind = irandom_range(0,array_length(global.balas_sons)-1)
 					
 				tiro--
 				seta_part("cria_tiro",x,y,[1,1],tiro_spr,c_white,dirt,[tiro_v,tiro_v],[image_xscale*1,image_xscale*1.25],[1,1.25],45,[tiro_v/2,tiro_v/2],0,0)
 				
 				repeat(1){
 					
-					toca_som(balas[ind],3.0,60,200,,0,.1,1,,30)
+					toca_som(global.balas_sons[ind],3.0,60,200,,0,.1,1,,30)
 					
 				}
 			}
@@ -1235,14 +1251,13 @@ recarrega = function(){
 			
 				randomise()
 			
-				var balas = [snd_bala_caindo_1,snd_bala_caindo_2,snd_bala_caindo_3,snd_bala_caindo_4,snd_bala_caindo_5,snd_bala_caindo_6,snd_bala_caindo_7,snd_bala_caindo_8,snd_bala_caindo_9,snd_bala_caindo_10,snd_bala_caindo_11,snd_bala_caindo_12,snd_bala_caindo_13,snd_bala_caindo_14]
-				var ind = irandom_range(0,array_length(sons)-1)
+				var ind = irandom_range(0,array_length(global.balas_sons)-1)
 					
 				seta_part("cria_tiro",x,y,[munp,munp],tiro_spr,c_white,dirt,[tiro_v,tiro_v],[image_xscale*1,image_xscale*1.25],[1,1.25],45,[tiro_v/2,tiro_v/2],0,0)
 			
 				repeat(munp){
 				
-					toca_som(balas[ind],3.0,60,200,,0,.1,1,,30)
+					toca_som(global.balas_sons[ind],3.0,60,200,,0,.1,1,,30)
 				
 				}
 			}

@@ -15,13 +15,11 @@ if (instance_number(obj_player) = 1){
 	
 	checa_controle(mxp,myp)
 
-}else{
-
-	if (key) controles_mod = 0
-	if (con) controles_mod = 1
-	if (mou) controles_mod = 2
-
 }
+
+if (key and global.controle = 0) controles_mod = 0
+if (con and global.controle = 1) controles_mod = 1
+if (mou and global.controle = 0) controles_mod = 2
 
 mxp = device_mouse_x_to_gui(0)
 myp = device_mouse_y_to_gui(0)

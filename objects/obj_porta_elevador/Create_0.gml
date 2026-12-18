@@ -54,7 +54,7 @@ abrindo_e_fechando = function(){
 	
 	if (morreu){ 
 		
-		if (mexe_som != -4){ audio_stop_sound(mexe_som) mexe_som = -4 }
+		if (mexe_som != -4){ obj_controlador.att = 1 audio_stop_sound(mexe_som) mexe_som = -4 }
 		if (fim_som  != -4){ audio_stop_sound(fim_som ) fim_som  = -4 }
 		if (ding_som != -4){ audio_stop_sound(ding_som) ding_som = -4 }
 		
@@ -135,6 +135,7 @@ abrindo_e_fechando = function(){
 		
 		if (!audio_is_playing(fim_som) and reseta and fim_som != -4 and ding_som = -4){ 
 			
+			obj_controlador.att = 1
 			ding_som = toca_som(snd_elevador_ding,1.4,175,600,,,.025,,,80)
 			audio_stop_sound(fim_som)
 			fim_som = -4
@@ -150,6 +151,7 @@ abrindo_e_fechando = function(){
 			aberto = 0
 			abrindo = 0
 			aberto_timer = aberto_tempo
+			abrindo_timer = abrindo_tempo
 			
 		}
 	}
@@ -176,6 +178,7 @@ abrindo_e_fechando = function(){
 		audio_stop_sound(mexe_som)
 		mexe_som = -4
 		ding_som = -4
+		obj_controlador.att = 1
 		
 	}
 	

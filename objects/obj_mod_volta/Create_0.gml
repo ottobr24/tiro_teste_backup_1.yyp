@@ -32,6 +32,8 @@ sai_do_mod = function(){
 			if (instance_exists(obj_pause)) obj_pause.textos_mostrar = [0]
 			if (global.pause = 2) global.pause = 0
 			
+			window_set_cursor(cr_none)
+			
 			keyboard_clear(vk_escape)
 			
 			instance_destroy(obj_mod)

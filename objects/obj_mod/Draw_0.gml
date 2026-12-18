@@ -568,4 +568,4 @@ draw_set_font(-1)
 draw_set_halign(-1)
 draw_set_valign(-1)
 
-//draw_text(20,20,[controles_mod,global.controle])
+draw_text(20,20,[controles_mod,global.controle])
