@@ -27,8 +27,8 @@
   "nineSlice":null,
   "origin":0,
   "parent":{
-    "name":"Fuzils de Assalto",
-    "path":"folders/Sprites/Armas/Mãos/Fuzils de Assalto.yy",
+    "name":"AK-47",
+    "path":"folders/Sprites/Armas/Mãos/Fuzils de Assalto/AK-47.yy",
   },
   "preMultiplyAlpha":false,
   "resourceType":"GMSprite",

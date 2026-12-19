@@ -429,6 +429,8 @@ controla_arma = function(){
 				tiro_spr = global.tiros_part[i]
 				shak_giro = global.armas_gira[i]
 
+				mao_spr = global.armas_maos[i][1]
+		
 				mods = [] array_copy(mods,0,global.armas_mods[qtd][i],0,array_length(global.armas_mods[qtd][i]))
 				modi = [] array_copy(modi,0,global.armas_modi[qtd][i],0,array_length(global.armas_modi[qtd][i]))
 				

@@ -127,6 +127,9 @@ inclina_arma_baixo = 0
 mao_tempo = 5
 mao_timer = mao_tempo
 mao_index = 0
+mao_x3 = 0
+mao_y3 = 0
+mao_spr = 0
 
 ct = 0
 cn = 0
@@ -305,14 +308,19 @@ desenha_mao = function(){
 	ct = instance_exists(pai) and variable_instance_exists(pai,"controle") ? pai.controle : 0
 	cn = ct and gamepad_is_connected(0)
 	
-	var mao_spr = global.armas_maos[i]
-	var mao_x = global.armas_maox[i]
-	var mao_y = global.armas_maoy[i]
-	var mao_iit = usa_controle(controles.arma_a,0,,cn)
-	var mao_iir = 0
+	var mao_sprite	= global.armas_maos[i][0]
+	var mao_sprite2 = array_length(global.armas_maos[i]) > 2 ? global.armas_maos[i][2] : -4
+	var mao_x		= global.armas_maox[i]
+	var mao_y		= global.armas_maoy[i]
+	var mao_iit		= usa_controle(controles.arma_a,0,,cn)
+	var mao_iir		= 0
+	var mao_iir1	= -1
 	
 	if (array_length(sons) > 1 and audio_is_playing(sons[1])) mao_iir = 1 
-	if (array_length(sons) > 2 and audio_is_playing(sons[2])) mao_iir = 2
+	if ((array_length(sons) > 2 and audio_is_playing(sons[2])) or (global.armas_nome_tipo[global.armas_tipo[i]] = "Shotgun" and global.armas_rext[i] < 3 and recarregando) or (global.armas_nome_tipo[global.armas_tipo[i]] = "Revolver" and recarregando)) mao_iir = 2
+	
+	if (array_length(sons) > 1 and audio_is_playing(sons[1])) mao_iir1 = 0 
+	if ((array_length(sons) > 3 and audio_is_playing(sons[3])) or (global.armas_nome_tipo[global.armas_tipo[i]] = "Shotgun" and global.armas_rext[i] < 3 and recarregando)) mao_iir1 = 1
 	
 	if (mao_iit = 1 and mao_index = 0){ 
 		
@@ -323,15 +331,16 @@ desenha_mao = function(){
 	
 	if (mao_iit = 0 and mao_index = 1 and !mao_timer) mao_index = mao_iit
 	
-	if (mao_spr != -4){
+	if (mao_sprite != -4){
 			
 		var mao_x1 = x + lengthdir_x(mao_x[0] * image_xscale,image_angle) + lengthdir_x(mao_y[0],image_angle - 90)
 		var mao_y1 = y + lengthdir_y(mao_x[0] * image_xscale,image_angle) + lengthdir_y(mao_y[0],image_angle - 90)
 		var mao_x2 = x + lengthdir_x(mao_x[1] * image_xscale,image_angle) + lengthdir_x(mao_y[1],image_angle - 90)
 		var mao_y2 = y + lengthdir_y(mao_x[1] * image_xscale,image_angle) + lengthdir_y(mao_y[1],image_angle - 90)
 		
-		draw_sprite_ext(mao_spr[0],mao_index,mao_x1,mao_y1,image_xscale,image_yscale,image_angle,pai.image_blend,image_alpha)
-		draw_sprite_ext(mao_spr[1],mao_iir	,mao_x2,mao_y2,image_xscale,image_yscale,image_angle,pai.image_blend,image_alpha)
+		if (mao_sprite2 = -4 or mao_iir1 = -1)	draw_sprite_ext(mao_sprite	,mao_index	,mao_x1,mao_y1,image_xscale,image_yscale,image_angle,pai.image_blend,image_alpha)
+		if (mao_spr		!= -4)					draw_sprite_ext(mao_spr		,mao_iir	,mao_x2,mao_y2,image_xscale,image_yscale,image_angle,pai.image_blend,image_alpha)
+		if (mao_sprite2 != -4 and mao_iir1>-1)	draw_sprite_ext(mao_sprite2	,mao_iir1	,mao_x1,mao_y1,image_xscale,image_yscale,image_angle,pai.image_blend,image_alpha)
 		
 	}
 }
@@ -1380,6 +1389,8 @@ reseta_coisas = function(){
 		fogo_y = 0
 		fogo_ix_mais = 0
 		
+		mao_spr = global.armas_maos[i][1]
+		
 	}
 	
 	if (!global.pause){ 
@@ -1419,6 +1430,7 @@ colocando_os_acessorios = function(){
 				var sfxs = global.armas_mode[i][m][mod_i][24]
 				var fog	 = global.armas_mode[i][m][mod_i][26]
 				var bal	 = global.armas_mode[i][m][mod_i][27]
+				var mao	 = global.armas_mode[i][m][mod_i][30]
 					
 				cliq				+=global.armas_mode[i][m][mod_i][4]
 				
@@ -1488,6 +1500,18 @@ colocando_os_acessorios = function(){
 				shak_giro			+=global.armas_mode[i][m][mod_i][28]
 				trava_qtd			+=global.armas_mode[i][m][mod_i][29]
 		
+				#region Mão
+				
+				if (array_length(mao)>0){ 
+					
+					if (array_length(mao)>0 and mao[0] != 0) mao_spr	=	mao[0]
+					if (array_length(mao)>1 and mao[1] != 0) mao_x3		=	mao[1]
+					if (array_length(mao)>2 and mao[2] != 0) mao_y3		=	mao[2]
+					
+				}
+				
+				#endregion
+				
 				pext[m]				= [ptm1,ptm2,ptm3,ptm4,ptm5]
 				
 			}	

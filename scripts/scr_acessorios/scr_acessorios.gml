@@ -650,10 +650,10 @@ global.acessorios = {
 		
 	},
 	
-	glock_fore : function(pos,val2 = []){
+	glock_fore : function(pos,val2 = [],mao = []){
 	
 		//id cliq,munc,dano,prec,reca,coix,coiy,shak,raja,raca,cade,mira,peso,volu,xestra,yestra,idbloq,xbloq,baru,part_reca,sons[tiro,cock,recc,recf],preço,fogo_pos[x,y],tiro_stats[spr,bala,vel],shake_gira,mao[spr,x,y]
-		var variaveis = [5,0,0,0,-.5,5,-.35,-.35,-.5,0,0,0,0.00,0.03,0,0,0,-1,0,0,-91*0,[],900,[],[],-.0075,-.025,[]]// 
+		var variaveis = [5,0,0,0,-.5,5,-.35,-.35,-.5,0,0,0,0.00,0.03,0,0,0,-1,0,0,-91*0,[],900,[],[],-.0075,-.025,mao]// 
 		
 		for (var i=0;i<array_length(val2);i++){
 			
@@ -1035,10 +1035,10 @@ global.acessorios = {
 		
 	},
 	
-	sub_fore : function(pos,val2 = []){
+	sub_fore : function(pos,val2 = [],mao = []){
 	
 		//id cliq,munc,dano,prec,reca,coix,coiy,shak,raja,raca,cade,mira,peso,volu,xestra,yestra,idbloq,xbloq,baru,part_reca,sons[tiro,cock,recc,recf],preço,fogo_pos[x,y],tiro_stats[spr,bala,vel],shake_gira,mao[spr,x,y]
-		var variaveis = [10,0,0,0,-.75,15,-.5,-.5,-1,0,0,0,0.00,0.03,0,0,0,-1,0,0,-91*0,[],650,[],[],-.015,-.01,[]]// 
+		var variaveis = [10,0,0,0,-.75,15,-.5,-.5,-1,0,0,0,0.00,0.03,0,0,0,-1,0,0,-91*0,[],650,[],[],-.015,-.01,mao]// 
 		
 		for (var i=0;i<array_length(val2);i++){
 			
@@ -1077,10 +1077,10 @@ global.acessorios = {
 		
 	},
 	
-	mp9_fore : function(pos,val2 = []){
+	mp9_fore : function(pos,val2 = [],mao = []){
 	
 		//id cliq,munc,dano,prec,reca,coix,coiy,shak,raja,raca,cade,mira,peso,volu,xestra,yestra,idbloq,xbloq,baru,part_reca,sons[tiro,cock,recc,recf],preço,fogo_pos[x,y],tiro_stats[spr,bala,vel],shake_gira,mao[spr,x,y]
-		var variaveis = [5,0,0,0,-.75,5,-.75,-.75,-1,0,0,0,0.00,0.03,0,0,0,-1,0,0,-91*0,[],650,[],[],-.005,-0.01,[]]// 
+		var variaveis = [5,0,0,0,-.75,5,-.75,-.75,-1,0,0,0,0.00,0.03,0,0,0,-1,0,0,-91*0,[],650,[],[],-.005,-0.01,[spr_maor_mp9_2,0,0]]// 
 		
 		for (var i=0;i<array_length(val2);i++){
 			
@@ -1278,7 +1278,7 @@ global.acessorios = {
 	mac_silenciador : function(pos,val2 = []){
 	
 		//id cliq,munc,dano,prec,reca,coix,coiy,shak,raja,raca,cade,mira,peso,volu,xestra,yestra,idbloq,xbloq,baru,part_reca,sons[tiro,cock,recc,recf],preço,fogo_pos[x,y],tiro_stats[spr,bala,vel],shake_gira,mao[spr,x,y]
-		var variaveis = [4,0,0,0,-.35,0,0,0,-.5,0,0,0,0.01,0.03,0,0,0,-1,0,-125,-91*0,[snd_mac_tirs],650,[9,0],[],-.0075,0.05,[]]// 
+		var variaveis = [4,0,0,0,-.35,0,0,0,-.5,0,0,0,0.01,0.03,0,0,0,-1,0,-125,-91*0,[snd_mac_tirs],650,[9,0],[],-.0075,0.05,[spr_maor_mac_2,0,0]]// 
 		
 		for (var i=0;i<array_length(val2);i++){
 			
@@ -1317,10 +1317,10 @@ global.acessorios = {
 		
 	},
 	
-	vector_fore : function(pos,val2 = []){
+	vector_fore : function(pos,val2 = [],mao = []){
 	
 		//id cliq,munc,dano,prec,reca,coix,coiy,shak,raja,raca,cade,mira,peso,volu,xestra,yestra,idbloq,xbloq,baru,part_reca,sons[tiro,cock,recc,recf],preço,fogo_pos[x,y],tiro_stats[spr,bala,vel],shake_gira,mao[spr,x,y]
-		var variaveis = [10,0,0,0,-.5,15,-.5,-.5,-.75,0,0,0,0.00,0.04,0,0,0,-1,0,0,-91*0,[],900,[],[],-.0075,-0.01,[]]// 
+		var variaveis = [10,0,0,0,-.5,15,-.5,-.5,-.75,0,0,0,0.00,0.04,0,0,0,-1,0,0,-91*0,[],900,[],[],-.0075,-0.01,mao]// 
 		
 		for (var i=0;i<array_length(val2);i++){
 			
@@ -1596,10 +1596,10 @@ global.acessorios = {
 		
 	},
 	
-	sho_fore : function(pos,val2 = []){
+	sho_fore : function(pos,val2 = [],mao = []){
 	
 		//id cliq,munc,dano,prec,reca,coix,coiy,shak,raja,raca,cade,mira,peso,volu,xestra,yestra,idbloq,xbloq,baru,part_reca,sons[tiro,cock,recc,recf],preço,fogo_pos[x,y],tiro_stats[spr,bala,vel],shake_gira,mao[spr,x,y]
-		var variaveis = [10,0,0,0,-.75,15,-.5,-.5,-1,0,0,0,0.00,0.03,0,0,0,-1,0,0,-91*0,[],1000,[],[],-.05,-0.025,[]]// 
+		var variaveis = [10,0,0,0,-.75,15,-.5,-.5,-1,0,0,0,0.00,0.03,0,0,0,-1,0,0,-91*0,[],1000,[],[],-.05,-0.025,mao]// 
 		
 		for (var i=0;i<array_length(val2);i++){
 			
@@ -1615,10 +1615,10 @@ global.acessorios = {
 		
 	},
 	
-	sho_fore1 : function(pos,val2 = []){
+	sho_fore1 : function(pos,val2 = [],mao = []){
 	
 		//id cliq,munc,dano,prec,reca,coix,coiy,shak,raja,raca,cade,mira,peso,volu,xestra,yestra,idbloq,xbloq,baru,part_reca,sons[tiro,cock,recc,recf],preço,fogo_pos[x,y],tiro_stats[spr,bala,vel],shake_gira,mao[spr,x,y]
-		var variaveis = [10,0,0,0,-.75,15,-.5,-.5,-1,0,0,0,0.00,0.04,0,0,0,-1,0,0,-91*0,[],1100,[],[],-.05,-0.025,[]]// 
+		var variaveis = [10,0,0,0,-.75,15,-.5,-.5,-1,0,0,0,0.00,0.04,0,0,0,-1,0,0,-91*0,[],1100,[],[],-.05,-0.025,mao]// 
 		
 		for (var i=0;i<array_length(val2);i++){
 			
@@ -2000,10 +2000,10 @@ global.acessorios = {
 		
 	},
 	
-	cab_fore : function(pos,val2 = []){
+	cab_fore : function(pos,val2 = [],mao = []){
 	
 		//id cliq,munc,dano,prec,reca,coix,coiy,shak,raja,raca,cade,mira,peso,volu,xestra,yestra,idbloq,xbloq,baru,part_reca,sons[tiro,cock,recc,recf],preço,fogo_pos[x,y],tiro_stats[spr,bala,vel],shake_gira,mao[spr,x,y]
-		var variaveis = [10,0,0,0,-.5,0,-.4,-.4,-.5,0,0,0,0.01,0.04,0,0,0,-1,0,0,-91*0,[],1250,[],[],-.035,-0.01,[]]// 
+		var variaveis = [10,0,0,0,-.5,0,-.4,-.4,-.5,0,0,0,0.01,0.04,0,0,0,-1,0,0,-91*0,[],1250,[],[],-.035,-0.01,mao]// 
 		
 		for (var i=0;i<array_length(val2);i++){
 			
@@ -2019,10 +2019,10 @@ global.acessorios = {
 		
 	},
 	
-	cab_fore1 : function(pos,val2 = []){
+	cab_fore1 : function(pos,val2 = [],mao = []){
 	
 		//id cliq,munc,dano,prec,reca,coix,coiy,shak,raja,raca,cade,mira,peso,volu,xestra,yestra,idbloq,xbloq,baru,part_reca,sons[tiro,cock,recc,recf],preço,fogo_pos[x,y],tiro_stats[spr,bala,vel],shake_gira,mao[spr,x,y]
-		var variaveis = [10,0,0,0,-.5,0,-.3,-.3,-.4,0,0,0,0.01,0.05,0,0,0,-1,0,0,-91*0,[],1400,[],[],-.035,-0.01,[]]// 
+		var variaveis = [10,0,0,0,-.5,0,-.3,-.3,-.4,0,0,0,0.01,0.05,0,0,0,-1,0,0,-91*0,[],1400,[],[],-.035,-0.01,mao]// 
 		
 		for (var i=0;i<array_length(val2);i++){
 			
@@ -2308,10 +2308,10 @@ global.acessorios = {
 		
 	},
 	
-	ak_fore : function(pos,val2 = []){
+	ak_fore : function(pos,val2 = [],mao = []){
 	
 		//id cliq,munc,dano,prec,reca,coix,coiy,shak,raja,raca,cade,mira,peso,volu,xestra,yestra,idbloq,xbloq,baru,part_reca,sons[tiro,cock,recc,recf],preço,fogo_pos[x,y],tiro_stats[spr,bala,vel],shake_gira,mao[spr,x,y]
-		var variaveis = [10,0,0,0,-.5,0,-.4,-.4,-.5,0,0,0,0.01,0.04,0,0,0,25,0,0,-91*0,[],1550,[],[],-.05,-0.01,[]]// 
+		var variaveis = [10,0,0,0,-.5,0,-.4,-.4,-.5,0,0,0,0.01,0.04,0,0,0,25,0,0,-91*0,[],1550,[],[],-.05,-0.01,mao]// 
 		
 		for (var i=0;i<array_length(val2);i++){
 			
@@ -2327,10 +2327,10 @@ global.acessorios = {
 		
 	},
 	
-	ak_fore1 : function(pos,val2 = []){
+	ak_fore1 : function(pos,val2 = [],mao = []){
 	
 		//id cliq,munc,dano,prec,reca,coix,coiy,shak,raja,raca,cade,mira,peso,volu,xestra,yestra,idbloq,xbloq,baru,part_reca,sons[tiro,cock,recc,recf],preço,fogo_pos[x,y],tiro_stats[spr,bala,vel],shake_gira,mao[spr,x,y]
-		var variaveis = [10,0,0,0,-.5,0,-.3,-.3,-.4,0,0,0,0.01,0.05,0,0,0,25,0,0,-91*0,[],1900,[],[],-.05,-0.01,[]]// 
+		var variaveis = [10,0,0,0,-.5,0,-.3,-.3,-.4,0,0,0,0.01,0.05,0,0,0,25,0,0,-91*0,[],1900,[],[],-.05,-0.01,mao]// 
 		
 		for (var i=0;i<array_length(val2);i++){
 			
@@ -2662,10 +2662,10 @@ global.acessorios = {
 		
 	},
 	
-	ar_fore : function(pos,val2 = []){
+	ar_fore : function(pos,val2 = [],mao = []){
 	
 		//id cliq,munc,dano,prec,reca,coix,coiy,shak,raja,raca,cade,mira,peso,volu,xestra,yestra,idbloq,xbloq,baru,part_reca,sons[tiro,cock,recc,recf],preço,fogo_pos[x,y],tiro_stats[spr,bala,vel],shake_gira,mao[spr,x,y]
-		var variaveis = [10,0,0,0,-.5,0,-.4,-.4,-.5,0,0,0,0.01,0.04,0,0,0,-1,1,0,-91*0,[],1250,[],[],-.05,-0.01,[]]// 
+		var variaveis = [10,0,0,0,-.5,0,-.4,-.4,-.5,0,0,0,0.01,0.04,0,0,0,-1,1,0,-91*0,[],1250,[],[],-.05,-0.01,mao]// 
 		
 		for (var i=0;i<array_length(val2);i++){
 			
@@ -2700,10 +2700,10 @@ global.acessorios = {
 		
 	},
 	
-	ar_fore2 : function(pos,val2 = []){
+	ar_fore2 : function(pos,val2 = [],mao = []){
 	
 		//				id cliq	,munc	,dano	,prec	,reca	,coix	,coiy	,shak	,raja	,raca	,cade	,mira,peso	,volu	,xestra	,yestra	,idbloq	,xbloq	,baru	,part_reca	,sons[tiro,cock,recc,recf],preço,fogo_pos[x,y],tiro_stats[spr,bala,vel],shake_gira,mao[spr,x,y]
-		var variaveis = [10,0	,0		,0		,-1		,0		,-.4	,-.4	,-.5	,0		,0		,0		,0.03,0.1	,0		,0		,0		,2		,0		,0		,-91*0		,[],2500,[],[],-.075,-0.03,[]]// 
+		var variaveis = [10,0	,0		,0		,-1		,0		,-.4	,-.4	,-.5	,0		,0		,0		,0.03,0.1	,0		,0		,0		,2		,0		,0		,-91*0		,[],2500,[],[],-.075,-0.03,mao]// 
 		
 		for (var i=0;i<array_length(val2);i++){
 			
@@ -2719,10 +2719,10 @@ global.acessorios = {
 		
 	},
 	
-	ar_fore1 : function(pos,val2 = []){
+	ar_fore1 : function(pos,val2 = [],mao = []){
 	
 		//id cliq,munc,dano,prec,reca,coix,coiy,shak,raja,raca,cade,mira,peso,volu,xestra,yestra,idbloq,xbloq,baru,part_reca,sons[tiro,cock,recc,recf],preço,fogo_pos[x,y],tiro_stats[spr,bala,vel],shake_gira,mao[spr,x,y]
-		var variaveis = [10,0,0,0,-.5,0,-.3,-.3,-.4,0,0,0,0.01,0.05,0,0,0,-1,1,0,-91*0,[],1400,[],[],-.05,-0.01,[]]// 
+		var variaveis = [10,0,0,0,-.5,0,-.3,-.3,-.4,0,0,0,0.01,0.05,0,0,0,-1,1,0,-91*0,[],1400,[],[],-.05,-0.01,mao]// 
 		
 		for (var i=0;i<array_length(val2);i++){
 			
@@ -3031,10 +3031,10 @@ global.acessorios = {
 	
 	#region AK-12
 	
-	ak12_fore : function(pos,val2 = []){
+	ak12_fore : function(pos,val2 = [],mao = []){
 	
 		//id cliq,munc,dano,prec,reca,coix,coiy,shak,raja,raca,cade,mira,peso,volu,xestra,yestra,idbloq,xbloq,baru,part_reca,sons[tiro,cock,recc,recf],preço,fogo_pos[x,y],tiro_stats[spr,bala,vel],shake_gira,mao[spr,x,y]
-		var variaveis = [10,0,0,0,-.5,0,-.4,-.4,-.5,0,0,0,0.01,0.04,0,0,0,26,0,0,-91*0,[],1250,[],[],-.05,-0.01,[]]// 
+		var variaveis = [10,0,0,0,-.5,0,-.4,-.4,-.5,0,0,0,0.01,0.04,0,0,0,26,0,0,-91*0,[],1250,[],[],-.05,-0.01,mao]// 
 		
 		for (var i=0;i<array_length(val2);i++){
 			
@@ -3050,10 +3050,10 @@ global.acessorios = {
 		
 	},
 	
-	ak12_fore1 : function(pos,val2 = []){
+	ak12_fore1 : function(pos,val2 = [],mao = []){
 	
 		//id cliq,munc,dano,prec,reca,coix,coiy,shak,raja,raca,cade,mira,peso,volu,xestra,yestra,idbloq,xbloq,baru,part_reca,sons[tiro,cock,recc,recf],preço,fogo_pos[x,y],tiro_stats[spr,bala,vel],shake_gira,mao[spr,x,y]
-		var variaveis = [10,0,0,0,-.5,0,-.3,-.3,-.4,0,0,0,0.01,0.05,0,0,0,26,0,0,-91*0,[],1400,[],[],-.05,-0.01,[]]// 
+		var variaveis = [10,0,0,0,-.5,0,-.3,-.3,-.4,0,0,0,0.01,0.05,0,0,0,26,0,0,-91*0,[],1400,[],[],-.05,-0.01,mao]// 
 		
 		for (var i=0;i<array_length(val2);i++){
 			
@@ -3266,7 +3266,7 @@ global.acessorios = {
 	hk_mira : function(pos,val2 = []){
 	
 		//id cliq,munc,dano,prec,reca,coix,coiy,shak,raja,raca,cade,mira,peso,volu,xestra,yestra,idbloq,xbloq,baru,part_reca,sons[tiro,cock,recc,recf],preço,fogo_pos[x,y],tiro_stats[spr,bala,vel],shake_gira,mao[spr,x,y]
-		var variaveis = [5,0,0,0,0,0,0,0,0,0,0,0,0.0,0.00,0,0,0,-1,0,0,-91*0,[],416,[],[],0,0.0,[]]// 
+		var variaveis = [5,0,0,0,0,0,0,0,0,0,0,0,0.0,0.00,0,0,0,-1,0,0,-91*0,[],5,[],[],0,0.0,[]]// 
 		
 		for (var i=0;i<array_length(val2);i++){
 			
@@ -3400,10 +3400,10 @@ global.acessorios = {
 		
 	},
 	
-	acr_fore : function(pos,val2 = []){
+	acr_fore : function(pos,val2 = [],mao = []){
 	
 		//id cliq,munc,dano,prec,reca,coix,coiy,shak,raja,raca,cade,mira,peso,volu,xestra,yestra,idbloq,xbloq,baru,part_reca,sons[tiro,cock,recc,recf],preço,fogo_pos[x,y],tiro_stats[spr,bala,vel],shake_gira,mao[spr,x,y]
-		var variaveis = [10,0,0,0,-.75,0,-.5,-.5,-.5,0,0,0,0.03,0.075,0,0,0,2,1,0,-91*0,[],2500,[],[],-.05,-0.01,[]]// 
+		var variaveis = [10,0,0,0,-.75,0,-.5,-.5,-.5,0,0,0,0.03,0.075,0,0,0,2,1,0,-91*0,[],2500,[],[],-.05,-0.01,mao]// 
 		
 		for (var i=0;i<array_length(val2);i++){
 			
@@ -3518,10 +3518,10 @@ global.acessorios = {
 	
 	#region FN Scar-H
 	
-	scar_fore : function(pos,val2 = []){
+	scar_fore : function(pos,val2 = [],mao = []){
 	
 		//id cliq,munc,dano,prec,reca,coix,coiy,shak,raja,raca,cade,mira,peso,volu,xestra,yestra,idbloq,xbloq,baru,part_reca,sons[tiro,cock,recc,recf],preço,fogo_pos[x,y],tiro_stats[spr,bala,vel],shake_gira,mao[spr,x,y]
-		var variaveis = [10,0,0,0,-1,0,-.4,-.4,-.5,0,0,0,0.03,0.1,0,0,0,-1,0,0,-91*0,[],2500,[],[],-.075,-0.03,[]]// 
+		var variaveis = [10,0,0,0,-1,0,-.4,-.4,-.5,0,0,0,0.03,0.1,0,0,0,-1,0,0,-91*0,[],2500,[],[],-.075,-0.03,mao]// 
 		
 		for (var i=0;i<array_length(val2);i++){
 			
